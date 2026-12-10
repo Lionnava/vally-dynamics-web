@@ -35,6 +35,8 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Inter', -apple-system, sans-serif;
             background-color: var(--bg-dark);
@@ -121,7 +123,7 @@
 
         .nav-links {
             display: flex;
-            gap: 1.75rem;
+            gap: 1.5rem;
             align-items: center;
         }
 
@@ -148,6 +150,18 @@
             background: var(--cyan) !important;
             color: var(--bg-dark) !important;
             box-shadow: 0 0 14px var(--cyan-glow);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-highlight);
+            border-radius: 6px;
+            padding: 0.4rem 0.7rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
         }
 
         .hero {
@@ -347,7 +361,7 @@
 
         .section-title p {
             color: var(--text-muted);
-            max-width: 620px;
+            max-width: 650px;
             margin: 0 auto;
         }
 
@@ -355,7 +369,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 2rem;
-            margin-bottom: 4rem;
+            margin-bottom: 3rem;
         }
 
         .twin-card {
@@ -377,6 +391,7 @@
             justify-content: space-between;
             align-items: flex-start;
             margin-bottom: 1.25rem;
+            gap: 0.75rem;
         }
 
         .twin-title {
@@ -390,6 +405,7 @@
             padding: 0.25rem 0.6rem;
             border-radius: 6px;
             text-transform: uppercase;
+            white-space: nowrap;
         }
 
         .badge-bio {
@@ -423,7 +439,7 @@
             font-size: 0.85rem;
             color: var(--text-main);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 0.6rem;
         }
 
@@ -431,6 +447,7 @@
             content: "✓";
             color: var(--emerald);
             font-weight: 800;
+            flex-shrink: 0;
         }
 
         .table-wrap {
@@ -464,6 +481,20 @@
         tr:last-child td { border-bottom: none; }
         .tag-win { color: var(--emerald); font-weight: 700; }
 
+        .cta-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.75rem;
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+        }
+
         .inst-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -491,6 +522,7 @@
         .footer-links {
             display: flex;
             gap: 1.5rem;
+            flex-wrap: wrap;
         }
 
         .footer-links a {
@@ -506,7 +538,21 @@
                 grid-template-columns: 1fr;
             }
             .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; }
+            .menu-toggle { display: inline-flex; align-items: center; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 72px;
+                left: 0;
+                right: 0;
+                background: rgba(7, 9, 14, 0.98);
+                border-bottom: 1px solid var(--border);
+                flex-direction: column;
+                padding: 1.25rem 1.5rem;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .nav-links.open { display: flex; }
             .footer-content {
                 flex-direction: column;
                 text-align: center;
@@ -519,7 +565,7 @@
     <nav>
         <div class="container nav-content">
             <a href="#" class="logo-wrap">
-                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <defs>
                         <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#06b6d4" />
@@ -542,9 +588,15 @@
                     <div class="logo-sub">Structural Intelligence</div>
                 </div>
             </a>
-            <div class="nav-links">
-                <a href="#gemelos">Gemelos Estructurales</a>
-                <a href="#benchmarks">Hardware &amp; Validación</a>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">
+                Menú
+            </button>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#gemelos">Gemelos</a>
+                <a href="#benchmarks">Validación</a>
+                <a href="#apoyo">Alianzas y Apoyo</a>
                 <a href="#institucional">Marco Institucional</a>
                 <a href="mailto:lionnava@gmail.com" class="btn-nav">Contactar I+D</a>
             </div>
@@ -563,8 +615,8 @@
                         Plataforma física-computacional fuera de línea para el cribado rápido de flexibilidad molecular e integridad estructural sobre CPUs estándar, sin requerir GPUs dedicadas ni servicios en la nube.
                     </p>
                     <div class="hero-actions">
-                        <a href="#benchmarks" class="btn-primary">Ver Evidencia Experimental</a>
-                        <a href="#gemelos" class="btn-secondary">Arquitectura de Gemelos</a>
+                        <a href="#apoyo" class="btn-primary">Alianzas y Apoyo I+D</a>
+                        <a href="#benchmarks" class="btn-secondary">Ver Evidencia Experimental</a>
                     </div>
                 </div>
 
@@ -648,7 +700,7 @@
                 </p>
                 <ul class="twin-features">
                     <li>Tensor geomecánico y estructural de 10 dimensiones sin variables biológicas.</li>
-                    <li>Evaluación modal preliminar de vigas/tirantes en concreto pretensado.</li>
+                    <li>Evaluación modal preliminar de vigas y tirantes en concreto pretensado.</li>
                     <li>Conector de carga viva vehicular a partir de registros de tráfico.</li>
                     <li>Modelado de respuesta sísmica y contraste litológico en el Bloque de Maracaibo.</li>
                 </ul>
@@ -728,6 +780,55 @@
         </div>
     </section>
 
+    <section id="apoyo" class="container">
+        <div class="section-title">
+            <h2>Alianzas, Patrocinio y Apoyo a la I+D</h2>
+            <p>Vías de colaboración financiera, técnica e institucional para sostener la validación y el desarrollo offline sin depender exclusivamente de recursos personales.</p>
+        </div>
+
+        <div class="twins-grid">
+            <div class="twin-card">
+                <div class="twin-header">
+                    <div class="twin-title">Alianzas y Pruebas Piloto</div>
+                    <span class="twin-badge badge-bio">Empresas y Labs</span>
+                </div>
+                <p>
+                    Orientado a empresas, laboratorios y centros de investigación que requieran cribado estructural rápido o evaluación de modelos en CPU local.
+                </p>
+                <ul class="twin-features">
+                    <li>Casos de estudio aplicados en biomoléculas, enzimas o análisis estructural.</li>
+                    <li>Despliegue de entornos locales y auditables sin envío de datos a la nube.</li>
+                    <li>Entregables técnicos definidos, reportes y transferencia de conocimiento.</li>
+                </ul>
+            </div>
+
+            <div class="twin-card">
+                <div class="twin-header">
+                    <div class="twin-title">Patrocinio Científico y Aportes</div>
+                    <span class="twin-badge badge-twin">Apoyo Directo</span>
+                </div>
+                <p>
+                    Destinado a aliados, organizaciones o mecenas que deseen respaldar hitos verificables de investigación, validación, divulgación y movilidad académica.
+                </p>
+                <ul class="twin-features">
+                    <li>Apoyo a validación frente a datos de referencia y pruebas en distintos equipos.</li>
+                    <li>Respaldo a publicaciones en acceso abierto, documentación y participación en foros.</li>
+                    <li>Canal directo de contacto para acuerdos de colaboración o aportes puntuales.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cta-box">
+            <p>
+                ¿Interesado en evaluar una prueba piloto, patrocinar un hito científico o realizar un aporte a la investigación?
+            </p>
+            <div class="hero-actions" style="justify-content: center;">
+                <a href="mailto:lionnava@gmail.com?subject=Alianza%20o%20Apoyo%20I%2BD%20-%20VALLY%20v10.1" class="btn-primary">Solicitar Dossier y Propuesta</a>
+                <a href="#institucional" class="btn-secondary">Ver Respaldo Institucional</a>
+            </div>
+        </div>
+    </section>
+
     <section id="institucional" class="container">
         <div class="section-title">
             <h2>Acreditación e Impacto Institucional</h2>
@@ -753,7 +854,7 @@
     <footer>
         <div class="container footer-content">
             <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <svg class="logo-icon" style="width: 28px; height: 28px;" viewBox="0 0 32 32" fill="none">
+                <svg class="logo-icon" style="width: 28px; height: 28px;" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <defs>
                         <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                             <stop offset="0%" stop-color="#06b6d4" />
@@ -778,6 +879,27 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById("menuToggle");
+            var navLinks = document.getElementById("navLinks");
+            if (!toggle || !navLinks) return;
+
+            toggle.addEventListener("click", function () {
+                var isOpen = navLinks.classList.toggle("open");
+                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+            });
+
+            var links = navLinks.querySelectorAll("a");
+            for (var i = 0; i < links.length; i++) {
+                links[i].addEventListener("click", function () {
+                    navLinks.classList.remove("open");
+                    toggle.setAttribute("aria-expanded", "false");
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>
