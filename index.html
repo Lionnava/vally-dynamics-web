@@ -3,11 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VALLY Structural Intelligence | Plataforma Computacional Soberana v10.1</title>
-    <meta name="description" content="Plataforma de inteligencia estructural y biofísica fuera de línea para CPUs estándar y Canaima GNU/Linux. VALLY-Bio y VALLY-Twin.">
+    <title>VALLY Structural Intelligence | Plataforma Computacional v10.1</title>
+    <meta name="description" content="Plataforma físico-computacional fuera de línea para el cribado de flexibilidad molecular e integridad estructural sobre CPUs estándar y Canaima GNU/Linux.">
+
+    <meta property="og:title" content="VALLY Structural Intelligence v10.1">
+    <meta property="og:description" content="Análisis estructural y biofísico fuera de línea sobre CPUs estándar y Canaima GNU/Linux.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vally-structural-intelligence.vercel.app/">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 6 L16 26 L26 6' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='6' cy='6' r='3.5' fill='%2306b6d4'/%3E%3Ccircle cx='26' cy='6' r='3.5' fill='%2310b981'/%3E%3Ccircle cx='16' cy='26' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='12' r='2.5' fill='%23f8fafc'/%3E%3C/svg%3E">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         :root {
             --bg-dark: #07090e;
@@ -16,18 +25,15 @@
             --border: #1e293b;
             --border-highlight: #334155;
             --cyan: #06b6d4;
-            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --cyan-glow: rgba(6, 182, 212, 0.2);
             --emerald: #10b981;
+            --amber: #f59e0b;
             --text-main: #f8fafc;
             --text-muted: #94a3b8;
             --text-dim: #64748b;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', -apple-system, sans-serif;
@@ -37,58 +43,85 @@
             overflow-x: hidden;
         }
 
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
 
-        /* Container */
         .container {
             max-width: 1200px;
             margin: 0 auto;
             padding: 0 1.5rem;
         }
 
-        /* Navigation */
         nav {
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(12px);
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(7, 9, 14, 0.85);
+            background: rgba(7, 9, 14, 0.9);
         }
 
         .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 70px;
+            height: 72px;
         }
 
-        .logo {
-            font-size: 1.25rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
+        .logo-wrap {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
-            color: var(--text-main);
+            gap: 0.85rem;
             text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            filter: drop-shadow(0 0 10px var(--cyan-glow));
+            transition: transform 0.2s;
+        }
+
+        .logo-wrap:hover .logo-icon {
+            transform: scale(1.05);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .logo-sub {
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 600;
         }
 
         .logo-tag {
-            font-size: 0.7rem;
-            font-weight: 600;
-            background: rgba(6, 182, 212, 0.1);
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: rgba(6, 182, 212, 0.12);
             color: var(--cyan);
-            border: 1px solid rgba(6, 182, 212, 0.3);
-            padding: 0.15rem 0.45rem;
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            padding: 0.1rem 0.4rem;
             border-radius: 4px;
         }
 
         .nav-links {
             display: flex;
-            gap: 1.5rem;
+            gap: 1.75rem;
             align-items: center;
         }
 
@@ -100,9 +133,7 @@
             transition: color 0.2s;
         }
 
-        .nav-links a:hover {
-            color: var(--cyan);
-        }
+        .nav-links a:hover { color: var(--cyan); }
 
         .btn-nav {
             background: var(--text-main);
@@ -116,11 +147,11 @@
         .btn-nav:hover {
             background: var(--cyan) !important;
             color: var(--bg-dark) !important;
+            box-shadow: 0 0 14px var(--cyan-glow);
         }
 
-        /* Hero Section */
         .hero {
-            padding: 6rem 0 4rem;
+            padding: 5rem 0 3.5rem;
             position: relative;
         }
 
@@ -146,13 +177,19 @@
             box-shadow: 0 0 8px var(--emerald);
         }
 
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
         .hero h1 {
-            font-size: 3.5rem;
+            font-size: 3.25rem;
             font-weight: 800;
             line-height: 1.1;
             letter-spacing: -0.04em;
             margin-bottom: 1.5rem;
-            max-width: 900px;
         }
 
         .hero h1 span {
@@ -162,10 +199,9 @@
         }
 
         .hero p {
-            font-size: 1.125rem;
+            font-size: 1.1rem;
             color: var(--text-muted);
-            max-width: 720px;
-            margin-bottom: 2.5rem;
+            margin-bottom: 2rem;
             font-weight: 400;
         }
 
@@ -189,7 +225,7 @@
         }
 
         .btn-primary:hover {
-            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            box-shadow: 0 0 24px var(--cyan-glow);
             transform: translateY(-1px);
         }
 
@@ -211,11 +247,56 @@
             border-color: var(--cyan);
         }
 
-        /* Metric Grid */
+        .terminal-box {
+            background: #05070c;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .terminal-header {
+            background: #0b0f19;
+            padding: 0.65rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .terminal-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ef4444; }
+        .dot-yellow { background: #f59e0b; }
+        .dot-green { background: #10b981; }
+
+        .terminal-title {
+            margin-left: auto;
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        .terminal-body {
+            padding: 1.25rem;
+            font-size: 0.78rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .t-cmd { color: var(--emerald); font-weight: 600; }
+        .t-cyan { color: var(--cyan); }
+        .t-yellow { color: var(--amber); }
+        .t-dim { color: var(--text-dim); }
+
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.25rem;
             margin: 4rem 0;
         }
 
@@ -224,17 +305,16 @@
             border: 1px solid var(--border);
             padding: 1.5rem;
             border-radius: 12px;
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
         }
 
         .metric-card:hover {
             border-color: var(--cyan);
+            transform: translateY(-2px);
         }
 
         .metric-val {
-            font-size: 2.25rem;
+            font-size: 2.15rem;
             font-weight: 800;
             color: var(--cyan);
             margin-bottom: 0.25rem;
@@ -253,7 +333,6 @@
             color: var(--text-dim);
         }
 
-        /* Dual Twins Section */
         .section-title {
             text-align: center;
             margin: 5rem 0 3rem;
@@ -268,7 +347,7 @@
 
         .section-title p {
             color: var(--text-muted);
-            max-width: 600px;
+            max-width: 620px;
             margin: 0 auto;
         }
 
@@ -284,7 +363,6 @@
             border: 1px solid var(--border);
             border-radius: 16px;
             padding: 2.25rem;
-            position: relative;
             transition: all 0.2s;
         }
 
@@ -322,7 +400,7 @@
 
         .badge-twin {
             background: rgba(245, 158, 11, 0.1);
-            color: #f59e0b;
+            color: var(--amber);
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
@@ -355,7 +433,6 @@
             font-weight: 800;
         }
 
-        /* Validation Table Section */
         .table-wrap {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -384,22 +461,23 @@
             border-bottom: 1px solid rgba(30, 41, 59, 0.5);
         }
 
-        tr:last-child td {
-            border-bottom: none;
+        tr:last-child td { border-bottom: none; }
+        .tag-win { color: var(--emerald); font-weight: 700; }
+
+        .inst-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin: 2rem 0 4rem;
         }
 
-        .tag-win {
-            color: var(--emerald);
-            font-weight: 700;
-        }
-
-        /* Footer */
         footer {
             border-top: 1px solid var(--border);
-            padding: 3rem 0;
+            padding: 3.5rem 0;
             margin-top: 6rem;
             font-size: 0.85rem;
             color: var(--text-dim);
+            background: #040609;
         }
 
         .footer-content {
@@ -407,7 +485,7 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 1rem;
+            gap: 1.5rem;
         }
 
         .footer-links {
@@ -418,19 +496,17 @@
         .footer-links a {
             color: var(--text-muted);
             text-decoration: none;
+            transition: color 0.2s;
         }
 
-        .footer-links a:hover {
-            color: var(--cyan);
-        }
+        .footer-links a:hover { color: var(--cyan); }
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
             }
-            .nav-links {
-                display: none;
-            }
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
             .footer-content {
                 flex-direction: column;
                 text-align: center;
@@ -440,113 +516,150 @@
 </head>
 <body>
 
-    <!-- Nav -->
     <nav>
         <div class="container nav-content">
-            <a href="#" class="logo">
-                VALLY <span class="logo-tag">v10.1.0</span>
+            <a href="#" class="logo-wrap">
+                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M6 7 L16 25 L26 7" stroke="url(#navLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <line x1="6" y1="7" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <line x1="26" y1="7" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <line x1="16" y1="25" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
+                    <circle cx="6" cy="7" r="3" fill="#06b6d4"/>
+                    <circle cx="26" cy="7" r="3" fill="#10b981"/>
+                    <circle cx="16" cy="25" r="3" fill="#38bdf8"/>
+                    <circle cx="16" cy="13" r="2.2" fill="#f8fafc"/>
+                </svg>
+                <div class="logo-text">
+                    <div class="logo-title">
+                        VALLY <span class="logo-tag">v10.1.0</span>
+                    </div>
+                    <div class="logo-sub">Structural Intelligence</div>
+                </div>
             </a>
             <div class="nav-links">
                 <a href="#gemelos">Gemelos Estructurales</a>
-                <a href="#benchmarks">Hardware & Validación</a>
-                <a href="#territorio">Impacto Institucional</a>
+                <a href="#benchmarks">Hardware &amp; Validación</a>
+                <a href="#institucional">Marco Institucional</a>
                 <a href="mailto:lionnava@gmail.com" class="btn-nav">Contactar I+D</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero -->
     <header class="hero">
         <div class="container">
-            <div class="badge-sovereign">
-                <span class="badge-dot"></span> 100% Offline • Canaima GNU/Linux • CPU Estándar
-            </div>
-            <h1>Inteligencia Estructural Soberana en <span>Hardware Convencional</span></h1>
-            <p>
-                Plataforma física-computacional fuera de línea para el cribado rápido de flexibilidad molecular e integridad mecánica de infraestructura civil, sin dependencia de GPUs foráneas ni servicios en la nube.
-            </p>
-            <div class="hero-actions">
-                <a href="#benchmarks" class="btn-primary">Ver Evidencia Experimental</a>
-                <a href="#gemelos" class="btn-secondary">Arquitectura de Gemelos</a>
+            <div class="hero-grid">
+                <div>
+                    <div class="badge-sovereign">
+                        <span class="badge-dot"></span> 100% Offline • Canaima GNU/Linux • CPU Estándar
+                    </div>
+                    <h1>Inteligencia Estructural en <span>Hardware Convencional</span></h1>
+                    <p>
+                        Plataforma física-computacional fuera de línea para el cribado rápido de flexibilidad molecular e integridad estructural sobre CPUs estándar, sin requerir GPUs dedicadas ni servicios en la nube.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#benchmarks" class="btn-primary">Ver Evidencia Experimental</a>
+                        <a href="#gemelos" class="btn-secondary">Arquitectura de Gemelos</a>
+                    </div>
+                </div>
+
+                <div class="terminal-box mono">
+                    <div class="terminal-header">
+                        <span class="terminal-dot dot-red"></span>
+                        <span class="terminal-dot dot-yellow"></span>
+                        <span class="terminal-dot dot-green"></span>
+                        <span class="terminal-title">Canaima 8 (Intel Core i3) — /usr/bin/time -v</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div><span class="t-dim">$</span> <span class="t-cmd">/usr/bin/time -v ./c_engine/vally_infer</span></div>
+                        <div class="t-cyan">&gt;&gt; Error maximo vs PyTorch (100 muestras): 7.15255737e-07</div>
+                        <div>&gt;&gt; Latencia C puro (lote 100 nodos): <span class="t-yellow">0.7560 ms</span></div>
+                        <div style="margin-left: 1rem; color: #a5f3fc;">↳ <span class="t-emerald">7.56 μs/nodo</span> (CPU nativo)</div>
+                        <div style="margin-top: 0.5rem;" class="t-dim">--- GNU time ---</div>
+                        <div>Maximum resident set size (kbytes): <span class="t-emerald" style="font-weight:700;">2108</span></div>
+                        <div>Percent of CPU this job got: <span class="t-cyan">99%</span></div>
+                        <div style="margin-top: 0.5rem;"><span class="t-emerald">✓ Medición local registrada en Canaima 8</span></div>
+                    </div>
+                </div>
             </div>
         </div>
     </header>
 
-    <!-- Metrics Grid -->
     <section class="container">
         <div class="metrics-grid">
             <div class="metric-card">
                 <div class="metric-val mono">7.56 μs</div>
                 <div class="metric-label">Latencia por Nodo</div>
-                <div class="metric-desc">Inferencia nativa en C puro en CPU Intel Core i3 de consumo.</div>
+                <div class="metric-desc">0.7560 ms por lote de 100 nodos en binario C nativo sobre Intel Core i3.</div>
             </div>
             <div class="metric-card">
                 <div class="metric-val mono">2,108 kB</div>
-                <div class="metric-label">Memoria Residente Máxima</div>
-                <div class="metric-desc">Medido con GNU time en Canaima 8 (>120× menor que PyTorch).</div>
+                <div class="metric-label">RSS Máximo del Proceso</div>
+                <div class="metric-desc">Medido con /usr/bin/time -v en Canaima 8 (≈ 2.06 MiB residentes).</div>
             </div>
             <div class="metric-card">
-                <div class="metric-val mono">p = 0.0268</div>
+                <div class="metric-val mono">p = 0.0269</div>
                 <div class="metric-label">Significancia Estadística</div>
-                <div class="metric-desc">Test pareado de Wilcoxon frente al modelo elástico GNM.</div>
+                <div class="metric-desc">Prueba pareada de Wilcoxon frente al baseline elástico GNM.</div>
             </div>
             <div class="metric-card">
                 <div class="metric-val mono">15.90×</div>
                 <div class="metric-label">Compresión de Pesos</div>
-                <div class="metric-desc">Modelo neuronal empaquetado a 1,288 bytes para edge computing.</div>
+                <div class="metric-desc">Matrices reducidas de 20,480 bytes a 1,288 bytes (cuantización mixta).</div>
             </div>
         </div>
     </section>
 
-    <!-- Dual Twins -->
     <section id="gemelos" class="container">
         <div class="section-title">
             <h2>Arquitectura Dual de Gemelos</h2>
-            <p>Misma matemática analítica de base, bifurcada estrictamente según la física de contorno del sistema.</p>
+            <p>Metodología física y estadística diferenciada según la escala y las condiciones de frontera del sistema.</p>
         </div>
 
         <div class="twins-grid">
-            <!-- Twin 1: Bio -->
             <div class="twin-card">
                 <div class="twin-header">
                     <div class="twin-title">VALLY-Bio</div>
                     <span class="twin-badge badge-bio">Alostérico</span>
                 </div>
                 <p>
-                    Especializado en materia blanda y macromoléculas a escala nanométrica (Ångströms). Modela fluctuaciones térmicas bajo condiciones de <strong>frontera libre</strong>.
+                    Orientado a macromoléculas y materia blanda a escala nanométrica, modelando perfiles de flexibilidad bajo condiciones de <strong>frontera libre</strong>.
                 </p>
                 <ul class="twin-features">
-                    <li>Descriptor físico-químico espectral de 15 dimensiones (Tensor 15D).</li>
+                    <li>Descriptor físico-fisicoquímico de 15 dimensiones (Tensor 15D).</li>
                     <li>Motor supervisado principal <em>HistGradientBoosting</em> (r = 0.5850 fuera de muestra).</li>
-                    <li>Motor no supervisado <em>VALLY-Replicator</em> para datos sin etiquetas experimentales.</li>
-                    <li>Aplicación en cribado de enzimas de biorremediación y acuicultura.</li>
+                    <li>Módulo no supervisado <em>VALLY-Replicator</em> para estructuras sin etiquetas.</li>
+                    <li>Cribado preliminar para enzimas de interés biotecnológico y ambiental.</li>
                 </ul>
             </div>
 
-            <!-- Twin 2: Twin -->
             <div class="twin-card">
                 <div class="twin-header">
                     <div class="twin-title">VALLY-Twin</div>
                     <span class="twin-badge badge-twin">Empotrado</span>
                 </div>
                 <p>
-                    Diseñado para ingeniería civil y geomecánica a escala de metros y kilómetros. Modela deformación elástica bajo <strong>fronteras rígidamente empotradas</strong>.
+                    Orientado a geomecánica e infraestructura civil a escala de metros y kilómetros, bajo condiciones de <strong>frontera empotrada</strong>.
                 </p>
                 <ul class="twin-features">
-                    <li>Tensor Geomecánico y Estructural de 10 dimensiones sin variables biológicas.</li>
-                    <li>Monitoreo modal del Puente Gral. Rafael Urdaneta (concreto pretensado + tirantes).</li>
-                    <li>Conector de tráfico vehicular y estimación de carga viva en tiempo real.</li>
-                    <li>Microzonificación regional en el Bloque de Maracaibo (Falla Oca-Ancón).</li>
+                    <li>Tensor geomecánico y estructural de 10 dimensiones sin variables biológicas.</li>
+                    <li>Evaluación modal preliminar de vigas/tirantes en concreto pretensado.</li>
+                    <li>Conector de carga viva vehicular a partir de registros de tráfico.</li>
+                    <li>Modelado de respuesta sísmica y contraste litológico en el Bloque de Maracaibo.</li>
                 </ul>
             </div>
         </div>
     </section>
 
-    <!-- Benchmarks & Scientific Rigor -->
     <section id="benchmarks" class="container">
         <div class="section-title">
             <h2>Validación Científica Fuera de Muestra</h2>
-            <p>Resultados reales sobre 12 estructuras cristalográficas inéditas (cero fuga de datos).</p>
+            <p>Casos representativos sobre estructuras cristalográficas evaluadas fuera del entrenamiento.</p>
         </div>
 
         <div class="table-wrap">
@@ -554,9 +667,9 @@
                 <thead>
                     <tr>
                         <th>PDB ID</th>
-                        <th>Sistema / Aplicación</th>
+                        <th>Sistema / Contexto</th>
                         <th>Residuos</th>
-                        <th>GNM Puro (Física)</th>
+                        <th>GNM Puro</th>
                         <th>VALLY-Bio (HistGBDT)</th>
                         <th>Delta (Δr)</th>
                     </tr>
@@ -564,7 +677,7 @@
                 <tbody>
                     <tr>
                         <td class="mono">1LMN</td>
-                        <td>Lisozima de Trucha (Acuicultura)</td>
+                        <td>Lisozima de Trucha</td>
                         <td>129</td>
                         <td class="mono">0.4677</td>
                         <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5822</td>
@@ -572,7 +685,7 @@
                     </tr>
                     <tr>
                         <td class="mono">5YUQ</td>
-                        <td>Quitinasa Termoestable (Subproductos)</td>
+                        <td>Quitinasa Termoestable</td>
                         <td>740</td>
                         <td class="mono">0.4585</td>
                         <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5841</td>
@@ -580,7 +693,7 @@
                     </tr>
                     <tr>
                         <td class="mono">5VXT</td>
-                        <td>Dioxigenasa (Degradación de Crudo)</td>
+                        <td>Dioxigenasa</td>
                         <td>623</td>
                         <td class="mono">0.4206</td>
                         <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5614</td>
@@ -588,7 +701,7 @@
                     </tr>
                     <tr>
                         <td class="mono">2FOM</td>
-                        <td>Proteasa Virus Dengue (Biomedicina)</td>
+                        <td>Proteasa Virus Dengue</td>
                         <td>196</td>
                         <td class="mono">0.1018</td>
                         <td class="mono" style="color: var(--cyan); font-weight: 600;">0.3602</td>
@@ -604,52 +717,64 @@
                     </tr>
                     <tr style="background: rgba(6, 182, 212, 0.05); font-weight: 700;">
                         <td>MEDIA</td>
-                        <td>12 Estructuras Externas Inéditas</td>
+                        <td>12 Estructuras Externas (r ± std)</td>
                         <td>—</td>
-                        <td class="mono">0.5080</td>
-                        <td class="mono" style="color: var(--cyan);">0.5850</td>
-                        <td class="mono tag-win">+0.0770 (p=0.0268)</td>
+                        <td class="mono">0.5080 ± 0.2016</td>
+                        <td class="mono" style="color: var(--cyan);">0.5850 ± 0.1481</td>
+                        <td class="mono tag-win">+0.0770 (p=0.0269)</td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </section>
 
-    <!-- Regional Impact & Accreditation -->
-    <section id="territorio" class="container">
+    <section id="institucional" class="container">
         <div class="section-title">
             <h2>Acreditación e Impacto Institucional</h2>
-            <p>Desarrollado desde la investigación universitaria y transferido al territorio regional.</p>
+            <p>Articulación entre investigación universitaria y desarrollo tecnológico local.</p>
         </div>
 
-        <div class="twins-grid">
+        <div class="inst-grid">
             <div class="metric-card">
-                <div class="metric-label" style="font-size: 1.1rem; color: var(--emerald);">Centro de I+D (CII-UPTMA)</div>
-                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                    Proyecto de Investigación Institucional registrado y aprobado bajo el código <strong>PR02LI0040012026</strong> en la Universidad Politécnica Territorial de Maracaibo.
+                <div class="metric-label" style="font-size: 1.15rem; color: var(--emerald);">Centro de I+D (CII-UPTMA)</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.65rem;">
+                    Proyecto de investigación registrado en la Universidad Politécnica Territorial de Maracaibo (código <strong>PR02LI0040012206</strong>).
                 </p>
             </div>
             <div class="metric-card">
-                <div class="metric-label" style="font-size: 1.1rem; color: #f59e0b;">Empresa de Base Tecnológica (EBT)</div>
-                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
-                    Respaldado jurídicamente por <strong>VALLY Structural Intelligence, C.A.</strong> (Registro Mercantil Tercero del Estado Zulia, Tomo 155-A, Nº 23).
+                <div class="metric-label" style="font-size: 1.15rem; color: var(--amber);">Entidad de Base Tecnológica</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.65rem;">
+                    Respaldado por <strong>VALLY Structural Intelligence, C.A.</strong> (Registro Mercantil Tercero del Estado Zulia, Tomo 155-A, Nº 23).
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
         <div class="container footer-content">
-            <div>
-                <strong>VALLY Structural Intelligence, C.A.</strong> • Centro de Investigación en Informática (CII-UPTMA)
-                <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.25rem;">
-                    Maracaibo, Estado Zulia, Venezuela • Licencia Abierta para Fines Académicos y Científicos
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <svg class="logo-icon" style="width: 28px; height: 28px;" viewBox="0 0 32 32" fill="none">
+                    <defs>
+                        <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#06b6d4" />
+                            <stop offset="100%" stop-color="#10b981" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M6 7 L16 25 L26 7" stroke="url(#footerLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="6" cy="7" r="3" fill="#06b6d4"/>
+                    <circle cx="26" cy="7" r="3" fill="#10b981"/>
+                    <circle cx="16" cy="25" r="3" fill="#38bdf8"/>
+                </svg>
+                <div>
+                    <strong>VALLY Structural Intelligence, C.A.</strong> • Centro de Investigación en Informática (CII-UPTMA)
+                    <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem;">
+                        Maracaibo, Estado Zulia, Venezuela • Uso Académico y Científico Reproducible
+                    </div>
                 </div>
             </div>
             <div class="footer-links">
                 <a href="mailto:lionnava@gmail.com">Contacto Investigador</a>
-                <a href="https://doi.org/10.5281/zenodo.20116106" target="_blank">DOI Zenodo</a>
+                <a href="https://doi.org/10.5281/zenodo.20116106" target="_blank" rel="noopener noreferrer">DOI Zenodo</a>
             </div>
         </div>
     </footer>
