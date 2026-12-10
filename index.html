@@ -1,432 +1,664 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-en="Vally Dynamics | Accelerating the Future of Matter" data-es="Vally Dynamics | Acelerando el Futuro de la Materia">Vally Dynamics | Accelerating the Future of Matter</title>
-    <meta name="description" content="High-fidelity computational dynamics and rapid allosteric mapping (VALLY-Scan™). Transforming months of molecular R&D into seconds of physical certainty.">
-    <meta property="og:title" content="Vally Dynamics | Vally Structural Intelligence">
-    <meta property="og:description" content="Rapid allosteric mapping and physics-informed molecular intelligence. Request a confidential VALLY-Scan™ evaluation.">
-    <meta property="og:type" content="website">
-    <link rel="icon" href="logo-vally.png" type="image/png">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>.lang-hidden { display: none !important; }</style>
-</head>
-<body class="bg-gray-50 font-sans text-gray-900 [overflow-x:clip]">
+    <title>VALLY Structural Intelligence | Plataforma Computacional Soberana v10.1</title>
+    <meta name="description" content="Plataforma de inteligencia estructural y biofísica fuera de línea para CPUs estándar y Canaima GNU/Linux. VALLY-Bio y VALLY-Twin.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --bg-card: #0d121f;
+            --bg-card-hover: #131b2e;
+            --border: #1e293b;
+            --border-highlight: #334155;
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.15);
+            --emerald: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-dim: #64748b;
+        }
 
-    <!-- Navbar -->
-    <nav class="px-6 py-4 bg-white/95 backdrop-blur-md shadow-sm flex justify-between items-center sticky top-0 z-50 border-b border-gray-100">
-        <a href="index.html" class="flex items-center space-x-3">
-            <img src="logo-vally.png" alt="Vally Structural Intelligence Logo" class="h-10 w-auto">
-            <span class="text-xl md:text-2xl font-black text-emerald-900 tracking-tighter uppercase leading-none">VALLY DYNAMICS</span>
-        </a>
-        <div class="flex items-center space-x-4 md:space-x-6">
-            <div class="hidden md:flex items-center space-x-5 text-xs font-bold uppercase tracking-wider text-gray-500">
-                <a href="#platform" class="hover:text-emerald-700 transition">VALLY-Scan™</a>
-                <a href="#verticals" class="hover:text-emerald-700 transition">
-                    <span class="lang-en">Verticals</span><span class="lang-es lang-hidden">Verticales</span>
-                </a>
-                <a href="api.html" class="hover:text-emerald-700 transition">API</a>
-            </div>
-            <div class="flex items-center space-x-2 border-l border-gray-200 pl-4">
-                <button type="button" onclick="setLanguage('en')" id="btn-en" class="text-xs font-bold text-emerald-700 border-b-2 border-emerald-700 pb-0.5">EN</button>
-                <button type="button" onclick="setLanguage('es')" id="btn-es" class="text-xs font-bold text-gray-400 pb-0.5">ES</button>
-            </div>
-            <a href="#contact" class="bg-emerald-700 text-white px-4 md:px-5 py-2 rounded-full hover:bg-emerald-800 transition text-xs font-bold uppercase shadow-md">
-                <span class="lang-en">Request Scan</span>
-                <span class="lang-es lang-hidden">Solicitar Escaneo</span>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Navigation */
+        nav {
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(7, 9, 14, 0.85);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 0.15rem 0.45rem;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .btn-nav {
+            background: var(--text-main);
+            color: var(--bg-dark) !important;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600 !important;
+            transition: all 0.2s;
+        }
+
+        .btn-nav:hover {
+            background: var(--cyan) !important;
+            color: var(--bg-dark) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0 4rem;
+            position: relative;
+        }
+
+        .badge-sovereign {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            color: var(--emerald);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--emerald);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 50%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--cyan);
+            color: var(--bg-dark);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-highlight);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-card);
+            border-color: var(--cyan);
+        }
+
+        /* Metric Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 4rem 0;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .metric-card:hover {
+            border-color: var(--cyan);
+        }
+
+        .metric-val {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--cyan);
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.03em;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-desc {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+        }
+
+        /* Dual Twins Section */
+        .section-title {
+            text-align: center;
+            margin: 5rem 0 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .twins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .twin-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2.25rem;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        .twin-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-highlight);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .twin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+        }
+
+        .twin-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .twin-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .badge-bio {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
+        .badge-twin {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .twin-card p {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .twin-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            border-top: 1px solid var(--border);
+            padding-top: 1.25rem;
+        }
+
+        .twin-features li {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .twin-features li::before {
+            content: "✓";
+            color: var(--emerald);
+            font-weight: 800;
+        }
+
+        /* Validation Table Section */
+        .table-wrap {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            text-align: left;
+        }
+
+        th {
+            color: var(--text-dim);
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .tag-win {
+            color: var(--emerald);
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 6rem;
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: gap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--cyan);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-links {
+                display: none;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                VALLY <span class="logo-tag">v10.1.0</span>
             </a>
+            <div class="nav-links">
+                <a href="#gemelos">Gemelos Estructurales</a>
+                <a href="#benchmarks">Hardware & Validación</a>
+                <a href="#territorio">Impacto Regional</a>
+                <a href="mailto:lionnava@gmail.com" class="btn-nav">Contactar I+D</a>
+            </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="relative text-white py-28 md:py-44 px-6 text-center overflow-hidden bg-emerald-950">
-        <div class="absolute inset-0 z-0">
-            <img src="hero-bg.jpg" alt="" class="w-full h-full object-cover opacity-50">
-            <div class="absolute inset-0 bg-emerald-950/85"></div>
-        </div>
-        <div class="relative z-10 max-w-5xl mx-auto">
-            <h1 class="text-4xl md:text-7xl font-black mb-8 uppercase tracking-tighter leading-tight">
-                <span class="lang-en">Accelerating the future of matter</span>
-                <span class="lang-es lang-hidden">Acelerando el futuro de la materia</span>
-            </h1>
-            <p class="text-lg md:text-2xl mb-12 opacity-90 leading-relaxed max-w-3xl mx-auto font-light">
-                <span class="lang-en">Redefining R&amp;D through high-fidelity computational dynamics. We transform months of research into seconds of physical certainty.</span>
-                <span class="lang-es lang-hidden">Redefiniendo el R&amp;D mediante dinámica computacional de alta fidelidad. Transformamos meses de investigación en segundos de certeza física.</span>
+    <!-- Hero -->
+    <header class="hero">
+        <div class="container">
+            <div class="badge-sovereign">
+                <span class="badge-dot"></span> 100% Offline • Canaima GNU/Linux • CPU Estándar
+            </div>
+            <h1>Inteligencia Estructural Soberana en <span>Hardware Convencional</span></h1>
+            <p>
+                Plataforma física-computacional fuera de línea para el cribado rápido de flexibilidad molecular e integridad mecánica de infraestructura civil, sin dependencia de GPUs foráneas ni servicios en la nube.
             </p>
-            <div class="flex flex-col items-center space-y-8">
-                <div class="bg-white/10 backdrop-blur-md px-6 py-3 rounded-xl border border-white/20 text-[10px] font-black uppercase tracking-widest">
-                    <span class="lang-en">Official Validation: APS Global Physics Summit 2026</span>
-                    <span class="lang-es lang-hidden">Validación Oficial: APS Global Physics Summit 2026</span>
-                </div>
-                <a href="#contact" class="bg-emerald-500 text-emerald-950 px-10 md:px-12 py-5 rounded-2xl font-black uppercase tracking-widest hover:bg-white transition shadow-2xl text-sm md:text-lg">
-                    <span class="lang-en">Request Confidential Scan</span>
-                    <span class="lang-es lang-hidden">Solicitar Escaneo Confidencial</span>
-                </a>
+            <div class="hero-actions">
+                <a href="#benchmarks" class="btn-primary">Ver Evidencia Experimental</a>
+                <a href="#gemelos" class="btn-secondary">Arquitectura de Gemelos</a>
             </div>
         </div>
     </header>
 
-    <!-- KPIs Section -->
-    <section class="py-24 bg-white px-6">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 text-center">
-            <div class="group">
-                <div class="text-5xl mb-6 transform group-hover:scale-110 transition" aria-hidden="true">🚀</div>
-                <h2 class="font-black uppercase text-sm mb-3 text-emerald-900">
-                    <span class="lang-en">Exponential Speed</span><span class="lang-es lang-hidden">Velocidad Exponencial</span>
-                </h2>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    <span class="lang-en">We eliminate the computational bottleneck, delivering results 1000x faster than traditional MD.</span>
-                    <span class="lang-es lang-hidden">Eliminamos el cuello de botella, entregando resultados 1000 veces más rápido que la MD tradicional.</span>
-                </p>
+    <!-- Metrics Grid -->
+    <section class="container">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-val mono">7.56 μs</div>
+                <div class="metric-label">Latencia por Nodo</div>
+                <div class="metric-desc">Inferencia nativa en C puro en CPU Intel Core i3 de consumo.</div>
             </div>
-            <div class="group">
-                <div class="text-5xl mb-6 transform group-hover:scale-110 transition" aria-hidden="true">🧬</div>
-                <h2 class="font-black uppercase text-sm mb-3 text-emerald-900">
-                    <span class="lang-en">Agnostic Methodology</span><span class="lang-es lang-hidden">Metodología Agnóstica</span>
-                </h2>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    <span class="lang-en">Our core engine scales from viral proteases and tumor suppressors to advanced semiconductor lattices.</span>
-                    <span class="lang-es lang-hidden">Nuestro motor escala desde proteasas virales y supresores tumorales hasta redes semiconductoras avanzadas.</span>
-                </p>
+            <div class="metric-card">
+                <div class="metric-val mono">2,108 kB</div>
+                <div class="metric-label">Memoria Residente Máxima</div>
+                <div class="metric-desc">Medido con GNU time en Canaima 8 (>120× menor que PyTorch).</div>
             </div>
-            <div class="group">
-                <div class="text-5xl mb-6 transform group-hover:scale-110 transition" aria-hidden="true">💎</div>
-                <h2 class="font-black uppercase text-sm mb-3 text-emerald-900">
-                    <span class="lang-en">High-Fidelity ROI</span><span class="lang-es lang-hidden">Retorno de Inversión</span>
-                </h2>
-                <p class="text-gray-500 text-sm leading-relaxed">
-                    <span class="lang-en">Validated accuracy (r=0.67) on standard hardware. No supercomputing budget required.</span>
-                    <span class="lang-es lang-hidden">Precisión validada (r=0,67) en hardware común. Sin presupuestos millonarios en supercómputo.</span>
-                </p>
+            <div class="metric-card">
+                <div class="metric-val mono">p = 0.0268</div>
+                <div class="metric-label">Significancia Estadística</div>
+                <div class="metric-desc">Test pareado de Wilcoxon frente al modelo elástico GNM.</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val mono">15.90×</div>
+                <div class="metric-label">Compresión de Pesos</div>
+                <div class="metric-desc">Modelo neuronal empaquetado a 1,288 bytes para edge computing.</div>
             </div>
         </div>
     </section>
 
-    <!-- PRODUCTO ESTRELLA: VALLY-Scan™ -->
-    <section id="platform" class="py-24 bg-gray-50 px-6 border-y border-gray-200">
-        <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-                <span class="text-emerald-600 font-black tracking-widest uppercase text-xs mb-2 block">
-                    <span class="lang-en">Flagship Platform</span><span class="lang-es lang-hidden">Plataforma Insignia</span>
-                </span>
-                <h2 class="text-5xl font-black text-gray-900 mb-8 tracking-tighter">VALLY-Scan™</h2>
-                <p class="text-gray-600 text-xl mb-10 leading-relaxed font-light">
-                    <span class="lang-en">Proprietary platform for rapid allosteric mapping. Identifying therapeutic targets in seconds through physics-informed heuristics.</span>
-                    <span class="lang-es lang-hidden">Plataforma propietaria para mapeo alostérico rápido. Identificando objetivos terapéuticos en segundos mediante heurísticas físicas.</span>
-                </p>
-                <div class="bg-white p-6 rounded-2xl border-l-8 border-emerald-500 shadow-xl inline-block">
-                    <p class="text-3xl font-black text-emerald-900">r = 0.67</p>
-                    <p class="text-[10px] text-gray-400 uppercase font-bold tracking-widest italic">
-                        <span class="lang-en">Proven Benchmark (SARS-CoV-2 Mpro)</span>
-                        <span class="lang-es lang-hidden">Referencia Validada (SARS-CoV-2 Mpro)</span>
-                    </p>
-                </div>
-            </div>
-            <div class="bg-white p-6 shadow-2xl rounded-[3rem] border border-gray-100">
-                <img src="mutation_delta_6VSB_TYR508ALA_ES.png"
-                     alt="VALLY-Scan validation benchmark on SARS-CoV-2 Mpro (PDB: 6LU7)"
-                     loading="lazy"
-                     class="rounded-3xl w-full">
-            </div>
+    <!-- Dual Twins -->
+    <section id="gemelos" class="container">
+        <div class="section-title">
+            <h2>Arquitectura Dual de Gemelos</h2>
+            <p>Misma matemática analítica de base, bifurcada estrictamente según la física de contorno del sistema.</p>
         </div>
-    </section>
 
-    <!-- STARTUP VERTICALS -->
-    <section id="verticals" class="py-24 px-6 max-w-7xl mx-auto">
-        <h2 class="text-4xl font-black text-center text-gray-900 mb-20 uppercase tracking-tighter">
-            <span class="lang-en">Startup Verticals</span><span class="lang-es lang-hidden">Verticales de la Startup</span>
-        </h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 text-left">
-            <a href="p53.html" class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-emerald-500 hover:shadow-2xl transition-all duration-500 group">
-                <div class="text-3xl mb-8" aria-hidden="true">🏥</div>
-                <h3 class="text-2xl font-black mb-4 text-emerald-900">
-                    <span class="lang-en">Structural Oncology</span><span class="lang-es lang-hidden">Oncología Estructural</span>
-                </h3>
-                <p class="text-gray-500 text-sm mb-6">
-                    <span class="lang-en">Deep mapping of p53 pathways to identify dynamic mutations driving cancer.</span>
-                    <span class="lang-es lang-hidden">Mapeo profundo de p53 para identificar mutaciones dinámicas que impulsan el cáncer.</span>
+        <div class="twins-grid">
+            <!-- Twin 1: Bio -->
+            <div class="twin-card">
+                <div class="twin-header">
+                    <div class="twin-title">VALLY-Bio</div>
+                    <span class="twin-badge badge-bio">Alostérico</span>
+                </div>
+                <p>
+                    Especializado en materia blanda y macromoléculas a escala nanométrica (Ångströms). Modela fluctuaciones térmicas bajo condiciones de <strong>frontera libre</strong>.
                 </p>
-                <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest border border-emerald-200 px-3 py-1 rounded-full group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <span class="lang-en">View Case Study →</span><span class="lang-es lang-hidden">Ver Caso de Estudio →</span>
-                </span>
-            </a>
-            <a href="materials.html" class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-emerald-500 hover:shadow-2xl transition-all duration-500 group">
-                <div class="text-3xl mb-8" aria-hidden="true">⚛️</div>
-                <h3 class="text-2xl font-black mb-4 text-emerald-900">
-                    <span class="lang-en">Next-Gen Materials</span><span class="lang-es lang-hidden">Materiales de Nueva Gen</span>
-                </h3>
-                <p class="text-gray-500 text-sm mb-6">
-                    <span class="lang-en">Vibrational physics applied to Graphene, Nanotubes, and CO2-capturing MOFs.</span>
-                    <span class="lang-es lang-hidden">Física vibracional aplicada al Grafeno, Nanotubos y captura de CO2.</span>
-                </p>
-                <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest border border-emerald-200 px-3 py-1 rounded-full group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <span class="lang-en">Explore Vertical →</span><span class="lang-es lang-hidden">Explorar Vertical →</span>
-                </span>
-            </a>
-            <a href="api.html" class="bg-white p-10 rounded-[2.5rem] shadow-sm border border-gray-100 hover:border-emerald-500 hover:shadow-2xl transition-all duration-500 group">
-                <div class="text-3xl mb-8" aria-hidden="true">🛰️</div>
-                <h3 class="text-2xl font-black mb-4 text-emerald-900">VALLY-API</h3>
-                <p class="text-gray-500 text-sm mb-6">
-                    <span class="lang-en">Private containerized integration of our core dynamics engine for enterprise R&amp;D clouds.</span>
-                    <span class="lang-es lang-hidden">Integración privada en contenedores de nuestro motor dinámico para nubes de R&amp;D corporativas.</span>
-                </p>
-                <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest border border-emerald-200 px-3 py-1 rounded-full group-hover:bg-emerald-600 group-hover:text-white transition">
-                    <span class="lang-en">Enterprise Integration →</span><span class="lang-es lang-hidden">Integración Empresarial →</span>
-                </span>
-            </a>
-        </div>
-    </section>
-
-    <!-- TRIBUTE & ROADMAP -->
-    <section class="bg-emerald-900 py-24 px-6 text-white text-center">
-        <div class="max-w-4xl mx-auto">
-            <img src="logo-vally.png" alt="Vally Logo" class="h-16 mx-auto mb-8 brightness-0 invert opacity-80">
-            <p class="text-2xl md:text-3xl leading-snug mb-12 font-serif italic font-light">
-                <span class="lang-en">"Democratizing high-level science through innovative algorithms. A scientific tribute to the life of <strong>Vally Ramos</strong>."</span>
-                <span class="lang-es lang-hidden">"Democratizando la ciencia de alto nivel mediante algoritmos innovadores. Un tributo científico a la vida de <strong>Vally Ramos</strong>."</span>
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-left border-t border-white/10 pt-10 max-w-xl mx-auto uppercase tracking-widest text-[10px]">
-                <div>
-                    <p class="text-emerald-400 font-black mb-2">
-                        <span class="lang-en">2025–2026 • Achieved</span>
-                        <span class="lang-es lang-hidden">2025–2026 • Logrado</span>
-                    </p>
-                    <p class="font-bold">
-                        <span class="lang-en">BitPINN 15D Engine &amp; APS 2026 Validation</span>
-                        <span class="lang-es lang-hidden">Motor BitPINN 15D y Validación APS 2026</span>
-                    </p>
-                </div>
-                <div>
-                    <p class="text-emerald-400 font-black mb-2">
-                        <span class="lang-en">2026–2027 • Active Phase</span>
-                        <span class="lang-es lang-hidden">2026–2027 • Fase Activa</span>
-                    </p>
-                    <p class="font-bold">
-                        <span class="lang-en">IP Registration &amp; Sovereign Container API</span>
-                        <span class="lang-es lang-hidden">Registro de PI y API en Contenedor Soberano</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Confidential Intake Portal -->
-    <section id="contact" class="py-24 px-4 bg-white">
-        <div class="max-w-4xl mx-auto bg-emerald-950 text-white p-8 md:p-14 rounded-[3rem] shadow-2xl relative overflow-hidden">
-            <div class="text-center mb-10">
-                <span class="inline-block bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">
-                    <span class="lang-en">NDA-Protected In-House Evaluation • 24–48h Turnaround</span>
-                    <span class="lang-es lang-hidden">Evaluación Confidencial In-House • Entrega en 24–48h</span>
-                </span>
-                <h2 class="text-3xl md:text-4xl font-black uppercase tracking-tighter">
-                    <span class="lang-en">Request Confidential VALLY-Scan™</span>
-                    <span class="lang-es lang-hidden">Solicitar VALLY-Scan™ Confidencial</span>
-                </h2>
-                <p class="text-sm text-emerald-100/75 mt-3 max-w-2xl mx-auto font-light">
-                    <span class="lang-en">Executed offline on our sovereign engine. Receive by email: 3D B-factor PDB, Top-10 Allosteric Hotspots CSV, Validation Plot, and AutoDock Vina Grid Box PDF.</span>
-                    <span class="lang-es lang-hidden">Ejecutado offline en nuestro motor soberano. Recibirás por correo: PDB 3D con B-factors, CSV Top-10 Hotspots, Gráfica de Validación y PDF de Grid Box para AutoDock Vina.</span>
-                </p>
-            </div>
-
-            <form id="intake-form" action="https://formspree.io/f/xregznag" method="POST" class="text-left space-y-6">
-                <input type="hidden" name="_subject" value="Nueva Solicitud Confidencial VALLY-Scan™">
-
-                <!-- Datos del solicitante -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div>
-                        <label for="req-name" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Full Name *</span><span class="lang-es lang-hidden">Nombre Completo *</span>
-                        </label>
-                        <input id="req-name" type="text" name="name" required
-                            data-placeholder-en="Dr. Jane Doe" data-placeholder-es="Dra. María Pérez"
-                            placeholder="Dr. Jane Doe"
-                            class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition">
-                    </div>
-                    <div>
-                        <label for="req-org" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Organization / Lab *</span><span class="lang-es lang-hidden">Empresa / Laboratorio *</span>
-                        </label>
-                        <input id="req-org" type="text" name="organization" required
-                            data-placeholder-en="BioTech Labs / University" data-placeholder-es="Laboratorio / Universidad"
-                            placeholder="BioTech Labs / University"
-                            class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition">
-                    </div>
-                    <div>
-                        <label for="req-email" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Delivery Email *</span><span class="lang-es lang-hidden">Correo de Entrega *</span>
-                        </label>
-                        <input id="req-email" type="email" name="_replyto" required
-                            placeholder="researcher@institution.org"
-                            class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition">
-                    </div>
-                </div>
-
-                <!-- Tipo de estructura y protocolo -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <label for="structure-type" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Structure Source *</span><span class="lang-es lang-hidden">Origen de la Estructura *</span>
-                        </label>
-                        <select id="structure-type" name="structure_type" onchange="toggleStructureFields()"
-                            class="w-full bg-emerald-900 border border-white/20 p-3.5 rounded-xl text-sm text-white outline-none focus:border-emerald-400 transition">
-                            <option value="public_pdb" data-en="Public PDB ID (RCSB)" data-es="PDB ID Público (RCSB)">Public PDB ID (RCSB)</option>
-                            <option value="proprietary_nda" data-en="Proprietary Structure (.pdb / .cif) — Request NDA First" data-es="Estructura Propietaria (.pdb / .cif) — Solicitar NDA Primero">Proprietary Structure (.pdb / .cif) — Request NDA First</option>
-                        </select>
-                    </div>
-
-                    <div>
-                        <label for="scan-mode" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Scan Protocol *</span><span class="lang-es lang-hidden">Protocolo de Escaneo *</span>
-                        </label>
-                        <select id="scan-mode" name="scan_mode" onchange="toggleMutationField()"
-                            class="w-full bg-emerald-900 border border-white/20 p-3.5 rounded-xl text-sm text-white outline-none focus:border-emerald-400 transition">
-                            <option value="allosteric_standard" data-en="Allosteric Hotspot Mapping + Vina Grid Box" data-es="Mapeo Alostérico + Grid Box (AutoDock Vina)">Allosteric Hotspot Mapping + Vina Grid Box</option>
-                            <option value="mutation_impact" data-en="Mutation Impact Scan (Wild-Type vs Mutant)" data-es="Escáner de Mutación (Wild-Type vs Mutante)">Mutation Impact Scan (Wild-Type vs Mutant)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Campos condicionales para PDB Público -->
-                <div id="public-pdb-fields" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div>
-                        <label for="pdb-id" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">PDB ID (4 characters) *</span><span class="lang-es lang-hidden">Código PDB ID (4 caracteres) *</span>
-                        </label>
-                        <input id="pdb-id" type="text" name="pdb_id" maxlength="4" pattern="[A-Za-z0-9]{4}" required
-                            placeholder="1TUP / 6LU7 / 5FWQ"
-                            class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white uppercase placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition">
-                    </div>
-                    <div>
-                        <label for="chain-mode" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Chain / Assembly</span><span class="lang-es lang-hidden">Cadena / Ensamblaje</span>
-                        </label>
-                        <select id="chain-mode" name="assembly_mode"
-                            class="w-full bg-emerald-900 border border-white/20 p-3.5 rounded-xl text-sm text-white outline-none focus:border-emerald-400 transition">
-                            <option value="chain_a" data-en="Single Chain (Chain A)" data-es="Cadena Única (Cadena A)">Single Chain (Chain A)</option>
-                            <option value="biomol" data-en="Biological Assembly (Multimer)" data-es="Ensamblaje Biológico (Multímero)">Biological Assembly (Multimer)</option>
-                            <option value="custom" data-en="Specify chain in notes below" data-es="Especificar cadena en las notas">Specify chain in notes below</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Aviso cuando elige Estructura Propietaria -->
-                <div id="nda-notice" class="hidden bg-emerald-900/60 border border-emerald-400/40 p-4 rounded-2xl text-xs text-emerald-100 leading-relaxed">
-                    <strong class="text-emerald-300 uppercase tracking-wider block mb-1">
-                        <span class="lang-en">Zero-Exposure Protocol:</span>
-                        <span class="lang-es lang-hidden">Protocolo de Cero Exposición:</span>
-                    </strong>
-                    <span class="lang-en">Do not paste unreleased coordinates here. Upon submitting this request, we will email you a signed Mutual NDA and a private encrypted upload link for your .pdb/.cif file.</span>
-                    <span class="lang-es lang-hidden">No pegues coordenadas inéditas aquí. Al enviar esta solicitud, te enviaremos por correo un Acuerdo de Confidencialidad Mutua (NDA) firmado y un enlace privado cifrado para recibir tu archivo .pdb/.cif.</span>
-                </div>
-
-                <!-- Campo condicional para Mutación + Idioma del reporte -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div id="mutation-field" class="hidden">
-                        <label for="mutation-target" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Target Mutation *</span><span class="lang-es lang-hidden">Mutación Objetivo *</span>
-                        </label>
-                        <input id="mutation-target" type="text" name="mutation" disabled
-                            data-placeholder-en="e.g., Y220C (Chain A)" data-placeholder-es="ej., Y220C (Cadena A)"
-                            placeholder="e.g., Y220C (Chain A)"
-                            class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition">
-                    </div>
-
-                    <div>
-                        <label for="report-lang" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                            <span class="lang-en">Dossier Language</span><span class="lang-es lang-hidden">Idioma del Reporte</span>
-                        </label>
-                        <select id="report-lang" name="report_language"
-                            class="w-full bg-emerald-900 border border-white/20 p-3.5 rounded-xl text-sm text-white outline-none focus:border-emerald-400 transition">
-                            <option value="EN" data-en="English (EN)" data-es="Inglés (EN)">English (EN)</option>
-                            <option value="ES" data-en="Spanish (ES)" data-es="Español (ES)">Spanish (ES)</option>
-                        </select>
-                    </div>
-                </div>
-
-                <!-- Notas adicionales -->
-                <div>
-                    <label for="req-notes" class="block text-[10px] font-black uppercase tracking-widest mb-2 text-emerald-400">
-                        <span class="lang-en">Research Context / Notes</span><span class="lang-es lang-hidden">Contexto de Investigación / Notas</span>
-                    </label>
-                    <textarea id="req-notes" name="message" rows="3"
-                        data-placeholder-en="Optional: specific chain, known active site, or ligand focus..."
-                        data-placeholder-es="Opcional: cadena específica, sitio activo conocido o enfoque terapéutico..."
-                        placeholder="Optional: specific chain, known active site, or ligand focus..."
-                        class="w-full bg-white/10 border border-white/20 p-3.5 rounded-xl text-sm text-white placeholder-white/40 outline-none focus:border-emerald-400 focus:bg-white/15 transition"></textarea>
-                </div>
-
-                <!-- Compromiso de Confidencialidad -->
-                <div class="bg-black/25 border border-white/15 p-4 rounded-2xl">
-                    <label class="flex items-start space-x-3 cursor-pointer">
-                        <input type="checkbox" name="confidentiality_accepted" value="yes" required
-                            class="mt-1 h-4 w-4 rounded accent-emerald-400 shrink-0">
-                        <span class="text-[11px] text-emerald-100/85 leading-relaxed">
-                            <span class="lang-en">
-                                <strong class="text-emerald-300">Confidentiality Commitment:</strong> I acknowledge that submitted target metadata is used strictly to generate the requested VALLY-Scan™ report. Vally Structural Intelligence commits to never reuse, publish, or train models on client structures, and to purge local files within 30 days of delivery (or immediately upon request).
-                            </span>
-                            <span class="lang-es lang-hidden">
-                                <strong class="text-emerald-300">Compromiso de Confidencialidad:</strong> Entiendo que los datos enviados se utilizarán exclusivamente para generar el reporte VALLY-Scan™ solicitado. Vally Structural Intelligence se compromete a no reutilizar, publicar ni entrenar modelos con estructuras de clientes, y a eliminar los archivos locales en un máximo de 30 días tras la entrega (o de inmediato si se solicita).
-                            </span>
-                        </span>
-                    </label>
-                </div>
-
-                <button id="submit-btn" type="submit" class="w-full bg-emerald-500 text-emerald-950 font-black py-4 rounded-2xl hover:bg-white transition uppercase tracking-widest text-sm shadow-xl">
-                    <span class="lang-en">Submit Confidential Scan Request</span>
-                    <span class="lang-es lang-hidden">Enviar Solicitud Confidencial de Escaneo</span>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Footer de 4 Columnas -->
-    <footer class="relative py-24 px-6 overflow-hidden text-white bg-slate-950">
-        <div class="absolute inset-0 z-0">
-            <img src="footer-bg.jpg" alt="" class="w-full h-full object-cover opacity-40">
-            <div class="absolute inset-0 bg-slate-950/90"></div>
-        </div>
-        <div class="relative z-10 max-w-6xl mx-auto grid md:grid-cols-4 gap-12 text-left">
-            <div class="col-span-1">
-                <img src="logo-vally.png" alt="Vally Structural Intelligence" class="h-12 mb-4 brightness-0 invert">
-                <p class="text-[10px] opacity-70 italic tracking-widest uppercase">
-                    <span class="lang-en">Disrupting the physics of the future.</span>
-                    <span class="lang-es lang-hidden">Revolucionando la física del futuro.</span>
-                </p>
-            </div>
-            <div>
-                <h3 class="font-black mb-6 border-b border-emerald-500 pb-2 uppercase text-[10px] tracking-widest">
-                    <span class="lang-en">Platform</span><span class="lang-es lang-hidden">Plataforma</span>
-                </h3>
-                <ul class="text-[11px] space-y-2 opacity-80 uppercase font-bold">
-                    <li><a href="p53.html" class="hover:text-emerald-400 transition">● VALLY-Scan™ (p53)</a></li>
-                    <li><a href="materials.html" class="hover:text-emerald-400 transition">● VALLY-Materials</a></li>
-                    <li><a href="api.html" class="hover:text-emerald-400 transition">● VALLY-API</a></li>
+                <ul class="twin-features">
+                    <li>Descriptor físico-químico espectral de 15 dimensiones (Tensor 15D).</li>
+                    <li>Motor supervisado principal <em>HistGradientBoosting</em> (r = 0.5850 fuera de muestra).</li>
+                    <li>Motor no supervisado <em>VALLY-Replicator</em> para datos sin etiquetas experimentales.</li>
+                    <li>Aplicación en cribado de enzimas de biorremediación y acuicultura.</li>
                 </ul>
             </div>
-            <div>
-                <h3 class="font-black mb-6 border-b border-emerald-500 pb-2 uppercase text-[10px] tracking-widest text-emerald-400">
-                    <span class="lang-en">Recognition</span><span class="lang-es lang-hidden">Reconocimientos</span>
-                </h3>
-                <ul class="text-[11px] space-y-2 opacity-80 uppercase font-bold">
-                    <li>● APS Denver 2026</li>
-                    <li>● ChemRxiv Registered</li>
+
+            <!-- Twin 2: Twin -->
+            <div class="twin-card">
+                <div class="twin-header">
+                    <div class="twin-title">VALLY-Twin</div>
+                    <span class="twin-badge badge-twin">Empotrado</span>
+                </div>
+                <p>
+                    Diseñado para ingeniería civil y geomecánica a escala de metros y kilómetros. Modela deformación elástica bajo <strong>fronteras rígidamente empotradas</strong>.
+                </p>
+                <ul class="twin-features">
+                    <li>Tensor Geomecánico y Estructural de 10 dimensiones sin variables biológicas.</li>
+                    <li>Monitoreo modal del Puente Gral. Rafael Urdaneta (concreto pretensado + tirantes).</li>
+                    <li>Conector de tráfico vehicular y estimación de carga viva en tiempo real.</li>
+                    <li>Microzonificación regional en el Bloque de Maracaibo (Falla Oca-Ancón).</li>
                 </ul>
             </div>
-            <div>
-                <h3 class="font-black mb-6 border-b border-emerald-500 pb-2 uppercase text-[10px] tracking-widest">
-                    <span class="lang-en">Contact</span><span class="lang-es lang-hidden">Contacto</span>
-                </h3>
-                <p class="text-[12px] font-black uppercase tracking-tight">Lionell Nava Ramos</p>
-                <a href="mailto:lionnava@gmail.com" class="inline-block mt-3 text-[11px] text-emerald-400 underline hover:text-white transition font-bold">lionnava@gmail.com</a>
+        </div>
+    </section>
+
+    <!-- Benchmarks & Scientific Rigor -->
+    <section id="benchmarks" class="container">
+        <div class="section-title">
+            <h2>Validación Científica Fuera de Muestra</h2>
+            <p>Resultados reales sobre 12 estructuras cristalográficas inéditas (cero fuga de datos).</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>PDB ID</th>
+                        <th>Sistema / Aplicación</th>
+                        <th>Residuos</th>
+                        <th>GNM Puro (Física)</th>
+                        <th>VALLY-Bio (HistGBDT)</th>
+                        <th>Delta (Δr)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="mono">1LMN</td>
+                        <td>Lisozima de Trucha (Acuicultura)</td>
+                        <td>129</td>
+                        <td class="mono">0.4677</td>
+                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5822</td>
+                        <td class="mono tag-win">+0.1145</td>
+                    </tr>
+                    <tr>
+                        <td class="mono">5YUQ</td>
+                        <td>Quitinasa Termoestable (Subproductos)</td>
+                        <td>740</td>
+                        <td class="mono">0.4585</td>
+                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5841</td>
+                        <td class="mono tag-win">+0.1256</td>
+                    </tr>
+                    <tr>
+                        <td class="mono">5VXT</td>
+                        <td>Dioxigenasa (Degradación de Crudo)</td>
+                        <td>623</td>
+                        <td class="mono">0.4206</td>
+                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5614</td>
+                        <td class="mono tag-win">+0.1408</td>
+                    </tr>
+                    <tr>
+                        <td class="mono">2FOM</td>
+                        <td>Proteasa Virus Dengue (Biomedicina)</td>
+                        <td>196</td>
+                        <td class="mono">0.1018</td>
+                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.3602</td>
+                        <td class="mono tag-win">+0.2584</td>
+                    </tr>
+                    <tr>
+                        <td class="mono">6LU7</td>
+                        <td>Proteasa Principal SARS-CoV-2</td>
+                        <td>309</td>
+                        <td class="mono">0.7191</td>
+                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.7672</td>
+                        <td class="mono tag-win">+0.0481</td>
+                    </tr>
+                    <tr style="background: rgba(6, 182, 212, 0.05); font-weight: 700;">
+                        <td>MEDIA</td>
+                        <td>12 Estructuras Externas Inéditas</td>
+                        <td>—</td>
+                        <td class="mono">0.5080</td>
+                        <td class="mono" style="color: var(--cyan);">0.5850</td>
+                        <td class="mono tag-win">+0.0770 (p=0.0268)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Regional Impact & Accreditation -->
+    <section id="territorio" class="container">
+        <div class="section-title">
+            <h2>Acreditación e Impacto Institucional</h2>
+            <p>Desarrollado desde la investigación universitaria y transferido al territorio regional.</p>
+        </div>
+
+        <div class="twins-grid">
+            <div class="metric-card">
+                <div class="metric-label" style="font-size: 1.1rem; color: var(--cyan);">Aceptación Internacional APS 2027</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    Aceptado formalmente en la <strong>Cumbre Mundial de Física de la American Physical Society (APS Global Physics Summit 2027)</strong> bajo el ID de envío 4493087.
+                </p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label" style="font-size: 1.1rem; color: var(--emerald);">Centro de I+D (CII-UPTMA)</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    Proyecto de Investigación Institucional registrado y aprobado bajo el código <strong>PR02LI0040012026</strong> en la Universidad Politécnica Territorial de Maracaibo.
+                </p>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label" style="font-size: 1.1rem; color: #f59e0b;">Empresa de Base Tecnológica (EBT)</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.5rem;">
+                    Respaldado jurídicamente por <strong>VALLY Structural Intelligence, C.A.</strong> (Registro Mercantil Tercero del Estado Zulia, Tomo 155-A, Nº 23).
+                </p>
             </div>
         </div>
-        <div class="relative z-10 max-w-6xl mx-auto mt-20 pt-8 border-t border-gray-800 text-center uppercase tracking-widest text-[10px] text-gray-400">
-            <p>© 2026 Vally Structural Intelligence, C.A. RIF J-50883540-9. Maracaibo, Venezuela.</p>
-            <p class="mt-4 text-[10px] opacity-60 normal-case">Images by Roksana Helscher and Gerd Altmann from Pixabay.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>VALLY Structural Intelligence, C.A.</strong> • Centro de Investigación en Informática (CII-UPTMA)
+                <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.25rem;">
+                    Maracaibo, Estado Zulia, Venezuela • Licencia Abierta para Fines Académicos y Científicos
+                </div>
+            </div>
+            <div class="footer-links">
+                <a href="mailto:lionnava@gmail.com">Contacto Investigador</a>
+                <a href="https://doi.org/10.5281/zenodo.20116106" target="_blank">DOI Zenodo</a>
+            </div>
         </div>
     </footer>
 
-    <script src="scripts.js"></script>
 </body>
 </html>
