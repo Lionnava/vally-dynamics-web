@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VALLY Structural Intelligence | Plataforma Computacional v10.1</title>
-    <meta name="description" content="Plataforma físico-computacional fuera de línea para el cribado de flexibilidad molecular e integridad estructural sobre CPUs estándar y Canaima GNU/Linux.">
+    <title>VALLY Structural Intelligence, C.A. | Cribado y Análisis Estructural</title>
+    <meta name="description" content="Servicios especializados de cribado temprano y análisis estructural preliminar para apoyar decisiones técnicas y de inversión en biotecnología, infraestructura y entorno.">
 
-    <meta property="og:title" content="VALLY Structural Intelligence v10.1">
-    <meta property="og:description" content="Análisis estructural y biofísico fuera de línea sobre CPUs estándar y Canaima GNU/Linux.">
+    <meta property="og:title" content="VALLY Structural Intelligence, C.A.">
+    <meta property="og:description" content="Servicios de cribado temprano y análisis estructural preliminar para acelerar decisiones y reducir riesgos.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vally-structural-intelligence.vercel.app/">
 
@@ -15,13 +15,12 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         :root {
             --bg-dark: #07090e;
             --bg-card: #0d121f;
-            --bg-card-hover: #131b2e;
             --border: #1e293b;
             --border-highlight: #334155;
             --cyan: #06b6d4;
@@ -44,8 +43,6 @@
             line-height: 1.6;
             overflow-x: hidden;
         }
-
-        .mono { font-family: 'JetBrains Mono', monospace; }
 
         .container {
             max-width: 1200px;
@@ -111,16 +108,6 @@
             font-weight: 600;
         }
 
-        .logo-tag {
-            font-size: 0.65rem;
-            font-weight: 700;
-            background: rgba(6, 182, 212, 0.12);
-            color: var(--cyan);
-            border: 1px solid rgba(6, 182, 212, 0.35);
-            padding: 0.1rem 0.4rem;
-            border-radius: 4px;
-        }
-
         .nav-links {
             display: flex;
             gap: 1.5rem;
@@ -166,10 +153,9 @@
 
         .hero {
             padding: 5rem 0 3.5rem;
-            position: relative;
         }
 
-        .badge-sovereign {
+        .badge-focus {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -193,17 +179,17 @@
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 3rem;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
             align-items: center;
         }
 
         .hero h1 {
-            font-size: 3.25rem;
+            font-size: 3.1rem;
             font-weight: 800;
-            line-height: 1.1;
+            line-height: 1.12;
             letter-spacing: -0.04em;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.4rem;
         }
 
         .hero h1 span {
@@ -213,10 +199,9 @@
         }
 
         .hero p {
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: var(--text-muted);
             margin-bottom: 2rem;
-            font-weight: 400;
         }
 
         .hero-actions {
@@ -261,57 +246,45 @@
             border-color: var(--cyan);
         }
 
-        .terminal-box {
-            background: #05070c;
+        .summary-panel {
+            background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            border-radius: 14px;
+            padding: 1.75rem;
         }
 
-        .terminal-header {
-            background: #0b0f19;
-            padding: 0.65rem 1rem;
+        .summary-panel h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--cyan);
+        }
+
+        .summary-steps {
+            list-style: none;
             display: flex;
-            align-items: center;
-            gap: 0.45rem;
-            border-bottom: 1px solid var(--border);
+            flex-direction: column;
+            gap: 1rem;
         }
 
-        .terminal-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
+        .summary-steps li {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding-left: 0.85rem;
+            border-left: 2px solid var(--border-highlight);
         }
 
-        .dot-red { background: #ef4444; }
-        .dot-yellow { background: #f59e0b; }
-        .dot-green { background: #10b981; }
-
-        .terminal-title {
-            margin-left: auto;
-            font-size: 0.72rem;
-            color: var(--text-dim);
-            font-weight: 500;
+        .summary-steps strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 0.15rem;
         }
-
-        .terminal-body {
-            padding: 1.25rem;
-            font-size: 0.78rem;
-            line-height: 1.7;
-            color: #cbd5e1;
-        }
-
-        .t-cmd { color: var(--emerald); font-weight: 600; }
-        .t-cyan { color: var(--cyan); }
-        .t-yellow { color: var(--amber); }
-        .t-dim { color: var(--text-dim); }
 
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 1.25rem;
-            margin: 4rem 0;
+            margin: 3.5rem 0;
         }
 
         .metric-card {
@@ -327,33 +300,25 @@
             transform: translateY(-2px);
         }
 
-        .metric-val {
-            font-size: 2.15rem;
-            font-weight: 800;
-            color: var(--cyan);
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.03em;
-        }
-
         .metric-label {
-            font-size: 0.875rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 0.25rem;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--cyan);
+            margin-bottom: 0.4rem;
         }
 
         .metric-desc {
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            font-size: 0.88rem;
+            color: var(--text-muted);
         }
 
         .section-title {
             text-align: center;
-            margin: 5rem 0 3rem;
+            margin: 4.5rem 0 2.5rem;
         }
 
         .section-title h2 {
-            font-size: 2.25rem;
+            font-size: 2.15rem;
             font-weight: 800;
             letter-spacing: -0.03em;
             margin-bottom: 0.5rem;
@@ -361,46 +326,46 @@
 
         .section-title p {
             color: var(--text-muted);
-            max-width: 650px;
+            max-width: 680px;
             margin: 0 auto;
         }
 
-        .twins-grid {
+        .cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2.5rem;
         }
 
-        .twin-card {
+        .service-card {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 16px;
-            padding: 2.25rem;
+            padding: 2rem;
             transition: all 0.2s;
         }
 
-        .twin-card:hover {
+        .service-card:hover {
             transform: translateY(-3px);
             border-color: var(--border-highlight);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
 
-        .twin-header {
+        .card-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 1.25rem;
+            margin-bottom: 1rem;
             gap: 0.75rem;
         }
 
-        .twin-title {
-            font-size: 1.5rem;
+        .card-title {
+            font-size: 1.35rem;
             font-weight: 700;
         }
 
-        .twin-badge {
-            font-size: 0.75rem;
+        .card-badge {
+            font-size: 0.72rem;
             font-weight: 700;
             padding: 0.25rem 0.6rem;
             border-radius: 6px;
@@ -420,66 +385,50 @@
             border: 1px solid rgba(245, 158, 11, 0.3);
         }
 
-        .twin-card p {
-            font-size: 0.925rem;
+        .service-card p {
+            font-size: 0.92rem;
             color: var(--text-muted);
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
 
-        .twin-features {
+        .feature-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 0.65rem;
             border-top: 1px solid var(--border);
-            padding-top: 1.25rem;
+            padding-top: 1.1rem;
         }
 
-        .twin-features li {
-            font-size: 0.85rem;
+        .feature-list li {
+            font-size: 0.88rem;
             color: var(--text-main);
             display: flex;
             align-items: flex-start;
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
-        .twin-features li::before {
+        .feature-list li::before {
             content: "✓";
             color: var(--emerald);
             font-weight: 800;
             flex-shrink: 0;
         }
 
-        .table-wrap {
+        .scope-note {
             background: var(--bg-card);
             border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            overflow-x: auto;
-            margin: 2rem 0;
+            border-left: 4px solid var(--amber);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 1rem;
         }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.875rem;
-            text-align: left;
+        .scope-note strong {
+            color: var(--text-main);
         }
-
-        th {
-            color: var(--text-dim);
-            font-weight: 600;
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid var(--border);
-        }
-
-        td {
-            padding: 0.75rem 1rem;
-            border-bottom: 1px solid rgba(30, 41, 59, 0.5);
-        }
-
-        tr:last-child td { border-bottom: none; }
-        .tag-win { color: var(--emerald); font-weight: 700; }
 
         .cta-box {
             background: var(--bg-card);
@@ -495,17 +444,10 @@
             margin-bottom: 1.25rem;
         }
 
-        .inst-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.75rem;
-            margin: 2rem 0 4rem;
-        }
-
         footer {
             border-top: 1px solid var(--border);
-            padding: 3.5rem 0;
-            margin-top: 6rem;
+            padding: 3rem 0;
+            margin-top: 5rem;
             font-size: 0.85rem;
             color: var(--text-dim);
             background: #040609;
@@ -537,7 +479,7 @@
             .hero-grid {
                 grid-template-columns: 1fr;
             }
-            .hero h1 { font-size: 2.5rem; }
+            .hero h1 { font-size: 2.4rem; }
             .menu-toggle { display: inline-flex; align-items: center; }
             .nav-links {
                 display: none;
@@ -573,18 +515,12 @@
                         </linearGradient>
                     </defs>
                     <path d="M6 7 L16 25 L26 7" stroke="url(#navLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <line x1="6" y1="7" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
-                    <line x1="26" y1="7" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
-                    <line x1="16" y1="25" x2="16" y2="13" stroke="#334155" stroke-width="1.5" stroke-dasharray="2 2"/>
                     <circle cx="6" cy="7" r="3" fill="#06b6d4"/>
                     <circle cx="26" cy="7" r="3" fill="#10b981"/>
                     <circle cx="16" cy="25" r="3" fill="#38bdf8"/>
-                    <circle cx="16" cy="13" r="2.2" fill="#f8fafc"/>
                 </svg>
                 <div class="logo-text">
-                    <div class="logo-title">
-                        VALLY <span class="logo-tag">v10.1.0</span>
-                    </div>
+                    <div class="logo-title">VALLY</div>
                     <div class="logo-sub">Structural Intelligence</div>
                 </div>
             </a>
@@ -594,11 +530,11 @@
             </button>
 
             <div class="nav-links" id="navLinks">
-                <a href="#gemelos">Gemelos</a>
-                <a href="#benchmarks">Validación</a>
-                <a href="#apoyo">Alianzas y Apoyo</a>
-                <a href="#institucional">Marco Institucional</a>
-                <a href="mailto:lionnava@gmail.com" class="btn-nav">Contactar I+D</a>
+                <a href="#beneficios">Beneficios</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#modalidades">Modalidades</a>
+                <a href="#respaldo">Respaldo</a>
+                <a href="mailto:lionnava@gmail.com" class="btn-nav">Solicitar Evaluación</a>
             </div>
         </div>
     </nav>
@@ -607,245 +543,170 @@
         <div class="container">
             <div class="hero-grid">
                 <div>
-                    <div class="badge-sovereign">
-                        <span class="badge-dot"></span> 100% Offline • Canaima GNU/Linux • CPU Estándar
+                    <div class="badge-focus">
+                        <span class="badge-dot"></span> Resultados y Cribado Temprano • Maracaibo, Zulia
                     </div>
-                    <h1>Inteligencia Estructural en <span>Hardware Convencional</span></h1>
+                    <h1>Decisiones Claras Antes de Invertir en <span>Grandes Costos</span></h1>
                     <p>
-                        Plataforma física-computacional fuera de línea para el cribado rápido de flexibilidad molecular e integridad estructural sobre CPUs estándar, sin requerir GPUs dedicadas ni servicios en la nube.
+                        En <strong>VALLY Structural Intelligence, C.A.</strong> ejecutamos servicios de cribado temprano y análisis estructural preliminar para ayudar a empresas, laboratorios e instituciones a priorizar opciones, reducir riesgos y entregar reportes listos para decidir.
                     </p>
                     <div class="hero-actions">
-                        <a href="#apoyo" class="btn-primary">Alianzas y Apoyo I+D</a>
-                        <a href="#benchmarks" class="btn-secondary">Ver Evidencia Experimental</a>
+                        <a href="#modalidades" class="btn-primary">Explorar Modalidades</a>
+                        <a href="#servicios" class="btn-secondary">Ver Líneas de Servicio</a>
                     </div>
                 </div>
 
-                <div class="terminal-box mono">
-                    <div class="terminal-header">
-                        <span class="terminal-dot dot-red"></span>
-                        <span class="terminal-dot dot-yellow"></span>
-                        <span class="terminal-dot dot-green"></span>
-                        <span class="terminal-title">Canaima 8 (Intel Core i3) — /usr/bin/time -v</span>
-                    </div>
-                    <div class="terminal-body">
-                        <div><span class="t-dim">$</span> <span class="t-cmd">/usr/bin/time -v ./c_engine/vally_infer</span></div>
-                        <div class="t-cyan">&gt;&gt; Error maximo vs PyTorch (100 muestras): 7.15255737e-07</div>
-                        <div>&gt;&gt; Latencia C puro (lote 100 nodos): <span class="t-yellow">0.7560 ms</span></div>
-                        <div style="margin-left: 1rem; color: #a5f3fc;">↳ <span class="t-emerald">7.56 μs/nodo</span> (CPU nativo)</div>
-                        <div style="margin-top: 0.5rem;" class="t-dim">--- GNU time ---</div>
-                        <div>Maximum resident set size (kbytes): <span class="t-emerald" style="font-weight:700;">2108</span></div>
-                        <div>Percent of CPU this job got: <span class="t-cyan">99%</span></div>
-                        <div style="margin-top: 0.5rem;"><span class="t-emerald">✓ Medición local registrada en Canaima 8</span></div>
-                    </div>
-                </div>
+                <aside class="summary-panel">
+                    <h2>Cómo Funciona el Servicio</h2>
+                    <ul class="summary-steps">
+                        <li>
+                            <strong>1. Definición del Caso</strong>
+                            Recibimos el objetivo, las opciones o escenarios a evaluar y el criterio de decisión.
+                        </li>
+                        <li>
+                            <strong>2. Cribado y Análisis Especializado</strong>
+                            Realizamos la evaluación preliminar y filtramos los casos con mayor relevancia.
+                        </li>
+                        <li>
+                            <strong>3. Entrega de Informe Ejecutivo</strong>
+                            Recibes resultados claros y accionables antes de asumir ensayos o inversiones mayores.
+                        </li>
+                    </ul>
+                </aside>
             </div>
         </div>
     </header>
 
-    <section class="container">
+    <section id="beneficios" class="container">
         <div class="metrics-grid">
             <div class="metric-card">
-                <div class="metric-val mono">7.56 μs</div>
-                <div class="metric-label">Latencia por Nodo</div>
-                <div class="metric-desc">0.7560 ms por lote de 100 nodos en binario C nativo sobre Intel Core i3.</div>
+                <div class="metric-label">Priorización Temprana</div>
+                <div class="metric-desc">Ayuda a identificar qué opciones merecen atención profunda antes de comprometer presupuestos altos.</div>
             </div>
             <div class="metric-card">
-                <div class="metric-val mono">2,108 kB</div>
-                <div class="metric-label">RSS Máximo del Proceso</div>
-                <div class="metric-desc">Medido con /usr/bin/time -v en Canaima 8 (≈ 2.06 MiB residentes).</div>
+                <div class="metric-label">Optimización de Tiempos</div>
+                <div class="metric-desc">Acelera la etapa inicial de filtrado para que su equipo avance con mayor agilidad.</div>
             </div>
             <div class="metric-card">
-                <div class="metric-val mono">p = 0.0269</div>
-                <div class="metric-label">Significancia Estadística</div>
-                <div class="metric-desc">Prueba pareada de Wilcoxon frente al baseline elástico GNM.</div>
+                <div class="metric-label">Menor Riesgo de Inversión</div>
+                <div class="metric-desc">Reduce el gasto en pruebas o análisis extensos sobre candidatos o escenarios poco viables.</div>
             </div>
             <div class="metric-card">
-                <div class="metric-val mono">15.90×</div>
-                <div class="metric-label">Compresión de Pesos</div>
-                <div class="metric-desc">Matrices reducidas de 20,480 bytes a 1,288 bytes (cuantización mixta).</div>
+                <div class="metric-label">Reportes Listos para Decidir</div>
+                <div class="metric-desc">Entregables claros y estructurados para respaldar decisiones técnicas, operativas o de proyecto.</div>
             </div>
         </div>
     </section>
 
-    <section id="gemelos" class="container">
+    <section id="servicios" class="container">
         <div class="section-title">
-            <h2>Arquitectura Dual de Gemelos</h2>
-            <p>Metodología física y estadística diferenciada según la escala y las condiciones de frontera del sistema.</p>
+            <h2>Áreas de Servicio</h2>
+            <p>Soluciones orientadas a resultados preliminares en distintos ámbitos técnicos y productivos.</p>
         </div>
 
-        <div class="twins-grid">
-            <div class="twin-card">
-                <div class="twin-header">
-                    <div class="twin-title">VALLY-Bio</div>
-                    <span class="twin-badge badge-bio">Alostérico</span>
+        <div class="cards-grid">
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">VALLY-Bio</div>
+                    <span class="card-badge badge-bio">Ciencias de la Vida</span>
                 </div>
                 <p>
-                    Orientado a macromoléculas y materia blanda a escala nanométrica, modelando perfiles de flexibilidad bajo condiciones de <strong>frontera libre</strong>.
+                    Cribado preliminar del comportamiento estructural de macromoléculas y materia blanda para apoyar decisiones iniciales de selección.
                 </p>
-                <ul class="twin-features">
-                    <li>Descriptor físico-fisicoquímico de 15 dimensiones (Tensor 15D).</li>
-                    <li>Motor supervisado principal <em>HistGradientBoosting</em> (r = 0.5850 fuera de muestra).</li>
-                    <li>Módulo no supervisado <em>VALLY-Replicator</em> para estructuras sin etiquetas.</li>
-                    <li>Cribado preliminar para enzimas de interés biotecnológico y ambiental.</li>
+                <ul class="feature-list">
+                    <li>Priorización de candidatos moleculares y enzimáticos.</li>
+                    <li>Apoyo exploratorio para biotecnología, ambiente, acuicultura y salud.</li>
+                    <li>Informes comparativos para enfocar ensayos posteriores.</li>
                 </ul>
             </div>
 
-            <div class="twin-card">
-                <div class="twin-header">
-                    <div class="twin-title">VALLY-Twin</div>
-                    <span class="twin-badge badge-twin">Empotrado</span>
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">VALLY-Twin</div>
+                    <span class="card-badge badge-twin">Infraestructura y Entorno</span>
                 </div>
                 <p>
-                    Orientado a geomecánica e infraestructura civil a escala de metros y kilómetros, bajo condiciones de <strong>frontera empotrada</strong>.
+                    Análisis estructural y geomecánico preliminar para apoyar la evaluación de infraestructura y condiciones del entorno.
                 </p>
-                <ul class="twin-features">
-                    <li>Tensor geomecánico y estructural de 10 dimensiones sin variables biológicas.</li>
-                    <li>Evaluación modal preliminar de vigas y tirantes en concreto pretensado.</li>
-                    <li>Conector de carga viva vehicular a partir de registros de tráfico.</li>
-                    <li>Modelado de respuesta sísmica y contraste litológico en el Bloque de Maracaibo.</li>
+                <ul class="feature-list">
+                    <li>Evaluación preliminar de elementos estructurales y cargas asociadas al flujo vehicular.</li>
+                    <li>Análisis de condiciones del terreno y dinámica sísmica regional.</li>
+                    <li>Reportes de apoyo para planificación y estudios técnicos.</li>
                 </ul>
             </div>
+        </div>
+
+        <div class="scope-note">
+            <strong>Alcance del servicio:</strong> Nuestros análisis y reportes corresponden a una etapa exploratoria y de cribado temprano orientados a apoyar la toma de decisiones; no sustituyen ensayos certificados, simulaciones finales de ingeniería crítica ni certificaciones regulatorias.
         </div>
     </section>
 
-    <section id="benchmarks" class="container">
+    <section id="modalidades" class="container">
         <div class="section-title">
-            <h2>Validación Científica Fuera de Muestra</h2>
-            <p>Casos representativos sobre estructuras cristalográficas evaluadas fuera del entrenamiento.</p>
+            <h2>Modalidades de Trabajo y Alianzas</h2>
+            <p>Esquemas acotados y flexibles para iniciar con bajo riesgo o respaldar etapas de desarrollo.</p>
         </div>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>PDB ID</th>
-                        <th>Sistema / Contexto</th>
-                        <th>Residuos</th>
-                        <th>GNM Puro</th>
-                        <th>VALLY-Bio (HistGBDT)</th>
-                        <th>Delta (Δr)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="mono">1LMN</td>
-                        <td>Lisozima de Trucha</td>
-                        <td>129</td>
-                        <td class="mono">0.4677</td>
-                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5822</td>
-                        <td class="mono tag-win">+0.1145</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">5YUQ</td>
-                        <td>Quitinasa Termoestable</td>
-                        <td>740</td>
-                        <td class="mono">0.4585</td>
-                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5841</td>
-                        <td class="mono tag-win">+0.1256</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">5VXT</td>
-                        <td>Dioxigenasa</td>
-                        <td>623</td>
-                        <td class="mono">0.4206</td>
-                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.5614</td>
-                        <td class="mono tag-win">+0.1408</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">2FOM</td>
-                        <td>Proteasa Virus Dengue</td>
-                        <td>196</td>
-                        <td class="mono">0.1018</td>
-                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.3602</td>
-                        <td class="mono tag-win">+0.2584</td>
-                    </tr>
-                    <tr>
-                        <td class="mono">6LU7</td>
-                        <td>Proteasa Principal SARS-CoV-2</td>
-                        <td>309</td>
-                        <td class="mono">0.7191</td>
-                        <td class="mono" style="color: var(--cyan); font-weight: 600;">0.7672</td>
-                        <td class="mono tag-win">+0.0481</td>
-                    </tr>
-                    <tr style="background: rgba(6, 182, 212, 0.05); font-weight: 700;">
-                        <td>MEDIA</td>
-                        <td>12 Estructuras Externas (r ± std)</td>
-                        <td>—</td>
-                        <td class="mono">0.5080 ± 0.2016</td>
-                        <td class="mono" style="color: var(--cyan);">0.5850 ± 0.1481</td>
-                        <td class="mono tag-win">+0.0770 (p=0.0269)</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section id="apoyo" class="container">
-        <div class="section-title">
-            <h2>Alianzas, Patrocinio y Apoyo a la I+D</h2>
-            <p>Vías de colaboración financiera, técnica e institucional para sostener la validación y el desarrollo offline sin depender exclusivamente de recursos personales.</p>
-        </div>
-
-        <div class="twins-grid">
-            <div class="twin-card">
-                <div class="twin-header">
-                    <div class="twin-title">Alianzas y Pruebas Piloto</div>
-                    <span class="twin-badge badge-bio">Empresas y Labs</span>
+        <div class="cards-grid">
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">Diagnóstico y Pilotos Acotados</div>
+                    <span class="card-badge badge-bio">Casos Puntuales</span>
                 </div>
                 <p>
-                    Orientado a empresas, laboratorios y centros de investigación que requieran cribado estructural rápido o evaluación de modelos en CPU local.
+                    Evaluaciones de alcance definido sobre un caso o lote concreto para comprobar el valor del cribado en su contexto.
                 </p>
-                <ul class="twin-features">
-                    <li>Casos de estudio aplicados en biomoléculas, enzimas o análisis estructural.</li>
-                    <li>Despliegue de entornos locales y auditables sin envío de datos a la nube.</li>
-                    <li>Entregables técnicos definidos, reportes y transferencia de conocimiento.</li>
+                <ul class="feature-list">
+                    <li>Diagnósticos iniciales rápidos con informe ejecutivo de hallazgos.</li>
+                    <li>Pruebas piloto acotadas sobre conjuntos definidos de opciones o escenarios.</li>
+                    <li>Esquemas a medida según los requerimientos de cada cliente.</li>
                 </ul>
             </div>
 
-            <div class="twin-card">
-                <div class="twin-header">
-                    <div class="twin-title">Patrocinio Científico y Aportes</div>
-                    <span class="twin-badge badge-twin">Apoyo Directo</span>
+            <div class="service-card">
+                <div class="card-header">
+                    <div class="card-title">Alianzas y Patrocinio</div>
+                    <span class="card-badge badge-twin">Colaboración</span>
                 </div>
                 <p>
-                    Destinado a aliados, organizaciones o mecenas que deseen respaldar hitos verificables de investigación, validación, divulgación y movilidad académica.
+                    Esquemas de colaboración para empresas, instituciones o aliados que deseen impulsar nuevos casos o respaldar hitos de avance.
                 </p>
-                <ul class="twin-features">
-                    <li>Apoyo a validación frente a datos de referencia y pruebas en distintos equipos.</li>
-                    <li>Respaldo a publicaciones en acceso abierto, documentación y participación en foros.</li>
-                    <li>Canal directo de contacto para acuerdos de colaboración o aportes puntuales.</li>
+                <ul class="feature-list">
+                    <li>Acompañamiento técnico para necesidades recurrentes o proyectos especiales.</li>
+                    <li>Respaldo a hitos de mejora, ampliación de casos y documentación.</li>
+                    <li>Canal directo de comunicación para propuestas y acuerdos.</li>
                 </ul>
             </div>
         </div>
 
         <div class="cta-box">
             <p>
-                ¿Interesado en evaluar una prueba piloto, patrocinar un hito científico o realizar un aporte a la investigación?
+                ¿Tienes un caso en evaluación o deseas conversar sobre un diagnóstico inicial o prueba piloto?
             </p>
             <div class="hero-actions" style="justify-content: center;">
-                <a href="mailto:lionnava@gmail.com?subject=Alianza%20o%20Apoyo%20I%2BD%20-%20VALLY%20v10.1" class="btn-primary">Solicitar Dossier y Propuesta</a>
-                <a href="#institucional" class="btn-secondary">Ver Respaldo Institucional</a>
+                <a href="mailto:lionnava@gmail.com?subject=Consulta%20de%20Servicio%20-%20VALLY%20Structural%20Intelligence" class="btn-primary">Solicitar Propuesta</a>
+                <a href="tel:+584120945594" class="btn-secondary">Llamar / Contactar</a>
             </div>
         </div>
     </section>
 
-    <section id="institucional" class="container">
+    <section id="respaldo" class="container">
         <div class="section-title">
-            <h2>Acreditación e Impacto Institucional</h2>
-            <p>Articulación entre investigación universitaria y desarrollo tecnológico local.</p>
+            <h2>Respaldo Institucional</h2>
+            <p>Operación formal desde Maracaibo, estado Zulia, bajo la dirección del Ing. Lionell Nava Ramos.</p>
         </div>
 
-        <div class="inst-grid">
-            <div class="metric-card">
-                <div class="metric-label" style="font-size: 1.15rem; color: var(--emerald);">Centro de I+D (CII-UPTMA)</div>
-                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.65rem;">
-                    Proyecto de investigación registrado en la Universidad Politécnica Territorial de Maracaibo (código <strong>PR02LI0040012206</strong>).
+        <div class="cards-grid">
+            <div class="service-card">
+                <div class="card-label" style="font-size: 1.1rem; font-weight: 700; color: var(--emerald);">VALLY Structural Intelligence, C.A.</div>
+                <p style="margin-top: 0.5rem; margin-bottom: 0;">
+                    Entidad constituida en Maracaibo, estado Zulia (Registro Mercantil Tercero del Estado Zulia, Tomo 155-A, Nº 23), enfocada en servicios de análisis y asesoría técnica.
                 </p>
             </div>
-            <div class="metric-card">
-                <div class="metric-label" style="font-size: 1.15rem; color: var(--amber);">Entidad de Base Tecnológica</div>
-                <p style="font-size: 0.875rem; color: var(--text-muted); margin-top: 0.65rem;">
-                    Respaldado por <strong>VALLY Structural Intelligence, C.A.</strong> (Registro Mercantil Tercero del Estado Zulia, Tomo 155-A, Nº 23).
+            <div class="service-card">
+                <div class="card-label" style="font-size: 1.1rem; font-weight: 700; color: var(--cyan);">Atención Directa</div>
+                <p style="margin-top: 0.5rem; margin-bottom: 0;">
+                    Liderado por el Ing. Lionell Nava Ramos · Correo: <a href="mailto:lionnava@gmail.com" style="color: var(--cyan); text-decoration: none;">lionnava@gmail.com</a> · Teléfono: <a href="tel:+584120945594" style="color: var(--cyan); text-decoration: none;">0412 0945594</a>.
                 </p>
             </div>
         </div>
@@ -853,29 +714,15 @@
 
     <footer>
         <div class="container footer-content">
-            <div style="display: flex; align-items: center; gap: 0.75rem;">
-                <svg class="logo-icon" style="width: 28px; height: 28px;" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#06b6d4" />
-                            <stop offset="100%" stop-color="#10b981" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M6 7 L16 25 L26 7" stroke="url(#footerLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="6" cy="7" r="3" fill="#06b6d4"/>
-                    <circle cx="26" cy="7" r="3" fill="#10b981"/>
-                    <circle cx="16" cy="25" r="3" fill="#38bdf8"/>
-                </svg>
-                <div>
-                    <strong>VALLY Structural Intelligence, C.A.</strong> • Centro de Investigación en Informática (CII-UPTMA)
-                    <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 0.15rem;">
-                        Maracaibo, Estado Zulia, Venezuela • Uso Académico y Científico Reproducible
-                    </div>
+            <div>
+                <strong>VALLY Structural Intelligence, C.A.</strong>
+                <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 0.2rem;">
+                    Maracaibo, Estado Zulia, Venezuela · Servicios de Cribado y Análisis Estructural
                 </div>
             </div>
             <div class="footer-links">
-                <a href="mailto:lionnava@gmail.com">Contacto Investigador</a>
-                <a href="https://doi.org/10.5281/zenodo.20116106" target="_blank" rel="noopener noreferrer">DOI Zenodo</a>
+                <a href="mailto:lionnava@gmail.com">lionnava@gmail.com</a>
+                <a href="tel:+584120945594">0412 0945594</a>
             </div>
         </div>
     </footer>
