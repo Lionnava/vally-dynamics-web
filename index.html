@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VALLY Structural Intelligence, C.A. | Cribado y Análisis Estructural</title>
     <meta name="description" content="Servicios especializados de cribado temprano y análisis estructural preliminar para apoyar decisiones técnicas y de inversión en biotecnología, infraestructura y entorno.">
-
     <meta property="og:title" content="VALLY Structural Intelligence, C.A.">
     <meta property="og:description" content="Servicios de cribado temprano y análisis estructural preliminar para acelerar decisiones y reducir riesgos.">
     <meta property="og:type" content="website">
@@ -50,6 +49,7 @@
             padding: 0 1.5rem;
         }
 
+        /* Navegación */
         nav {
             border-bottom: 1px solid var(--border);
             backdrop-filter: blur(12px);
@@ -81,23 +81,15 @@
             transition: transform 0.2s;
         }
 
-        .logo-wrap:hover .logo-icon {
-            transform: scale(1.05);
-        }
+        .logo-wrap:hover .logo-icon { transform: scale(1.05); }
 
-        .logo-text {
-            display: flex;
-            flex-direction: column;
-        }
+        .logo-text { display: flex; flex-direction: column; }
 
         .logo-title {
             font-size: 1.15rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.1;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
         }
 
         .logo-sub {
@@ -131,11 +123,12 @@
             border-radius: 6px;
             font-weight: 600 !important;
             transition: all 0.2s;
+            cursor: pointer;
+            border: none;
         }
 
         .btn-nav:hover {
             background: var(--cyan) !important;
-            color: var(--bg-dark) !important;
             box-shadow: 0 0 14px var(--cyan-glow);
         }
 
@@ -151,9 +144,8 @@
             cursor: pointer;
         }
 
-        .hero {
-            padding: 5rem 0 3.5rem;
-        }
+        /* Hero */
+        .hero { padding: 5rem 0 3.5rem; }
 
         .badge-focus {
             display: inline-flex;
@@ -221,6 +213,9 @@
             font-weight: 700;
             text-decoration: none;
             transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
         }
 
         .btn-primary:hover {
@@ -239,6 +234,8 @@
             font-weight: 600;
             text-decoration: none;
             transition: all 0.2s;
+            cursor: pointer;
+            font-size: 1rem;
         }
 
         .btn-secondary:hover {
@@ -280,6 +277,7 @@
             margin-bottom: 0.15rem;
         }
 
+        /* Secciones generales */
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -307,10 +305,7 @@
             margin-bottom: 0.4rem;
         }
 
-        .metric-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
+        .metric-desc { font-size: 0.88rem; color: var(--text-muted); }
 
         .section-title {
             text-align: center;
@@ -343,6 +338,8 @@
             border-radius: 16px;
             padding: 2rem;
             transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
         }
 
         .service-card:hover {
@@ -359,10 +356,7 @@
             gap: 0.75rem;
         }
 
-        .card-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-        }
+        .card-title { font-size: 1.35rem; font-weight: 700; }
 
         .card-badge {
             font-size: 0.72rem;
@@ -398,6 +392,8 @@
             gap: 0.65rem;
             border-top: 1px solid var(--border);
             padding-top: 1.1rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
         }
 
         .feature-list li {
@@ -426,9 +422,7 @@
             margin-top: 1rem;
         }
 
-        .scope-note strong {
-            color: var(--text-main);
-        }
+        .scope-note strong { color: var(--text-main); }
 
         .cta-box {
             background: var(--bg-card);
@@ -439,11 +433,9 @@
             margin-top: 1.5rem;
         }
 
-        .cta-box p {
-            color: var(--text-muted);
-            margin-bottom: 1.25rem;
-        }
+        .cta-box p { color: var(--text-muted); margin-bottom: 1.25rem; }
 
+        /* Footer */
         footer {
             border-top: 1px solid var(--border);
             padding: 3rem 0;
@@ -471,14 +463,109 @@
             color: var(--text-muted);
             text-decoration: none;
             transition: color 0.2s;
+            cursor: pointer;
         }
 
         .footer-links a:hover { color: var(--cyan); }
 
+        /* MODALES (Formularios) */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 1rem;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-highlight);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 550px;
+            padding: 2rem;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1.2rem;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .modal-close:hover { color: var(--text-main); }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--cyan);
+        }
+
+        .modal-content p.subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-highlight);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--cyan);
+        }
+
+        select.form-control { cursor: pointer; }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            justify-content: center;
+        }
+
         @media (max-width: 900px) {
-            .hero-grid {
-                grid-template-columns: 1fr;
-            }
+            .hero-grid { grid-template-columns: 1fr; }
             .hero h1 { font-size: 2.4rem; }
             .menu-toggle { display: inline-flex; align-items: center; }
             .nav-links {
@@ -495,15 +582,13 @@
                 align-items: flex-start;
             }
             .nav-links.open { display: flex; }
-            .footer-content {
-                flex-direction: column;
-                text-align: center;
-            }
+            .footer-content { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
+    <!-- NAVEGACIÓN -->
     <nav>
         <div class="container nav-content">
             <a href="#" class="logo-wrap">
@@ -534,11 +619,13 @@
                 <a href="#servicios">Servicios</a>
                 <a href="#modalidades">Modalidades</a>
                 <a href="#respaldo">Respaldo</a>
-                <a href="mailto:lionnava@gmail.com" class="btn-nav">Solicitar Evaluación</a>
+                <!-- Nuevo botón para abrir el modal B2B -->
+                <button class="btn-nav" onclick="openModal('modal-b2b')">Solicitar Evaluación</button>
             </div>
         </div>
     </nav>
 
+    <!-- HERO -->
     <header class="hero">
         <div class="container">
             <div class="hero-grid">
@@ -577,6 +664,7 @@
         </div>
     </header>
 
+    <!-- BENEFICIOS -->
     <section id="beneficios" class="container">
         <div class="metrics-grid">
             <div class="metric-card">
@@ -598,6 +686,7 @@
         </div>
     </section>
 
+    <!-- SERVICIOS -->
     <section id="servicios" class="container">
         <div class="section-title">
             <h2>Áreas de Servicio</h2>
@@ -618,6 +707,8 @@
                     <li>Apoyo exploratorio para biotecnología, ambiente, acuicultura y salud.</li>
                     <li>Informes comparativos para enfocar ensayos posteriores.</li>
                 </ul>
+                <!-- Botón específico para Solicitar B2B -->
+                <button class="btn-primary" onclick="openModal('modal-b2b')" style="width: 100%; justify-content: center;">Solicitar Cribado Bio</button>
             </div>
 
             <div class="service-card">
@@ -633,6 +724,8 @@
                     <li>Análisis de condiciones del terreno y dinámica sísmica regional.</li>
                     <li>Reportes de apoyo para planificación y estudios técnicos.</li>
                 </ul>
+                 <!-- Botón específico para Solicitar B2B -->
+                 <button class="btn-primary" onclick="openModal('modal-b2b')" style="width: 100%; justify-content: center; background: var(--amber);">Solicitar Análisis Estructural</button>
             </div>
         </div>
 
@@ -641,6 +734,7 @@
         </div>
     </section>
 
+    <!-- MODALIDADES -->
     <section id="modalidades" class="container">
         <div class="section-title">
             <h2>Modalidades de Trabajo y Alianzas</h2>
@@ -684,12 +778,13 @@
                 ¿Tienes un caso en evaluación o deseas conversar sobre un diagnóstico inicial o prueba piloto?
             </p>
             <div class="hero-actions" style="justify-content: center;">
-                <a href="mailto:lionnava@gmail.com?subject=Consulta%20de%20Servicio%20-%20VALLY%20Structural%20Intelligence" class="btn-primary">Solicitar Propuesta</a>
-                <a href="#respaldo" class="btn-secondary">Ver Respaldo</a>
+                <button class="btn-primary" onclick="openModal('modal-b2b')">Solicitar Propuesta Comercial</button>
+                <button class="btn-secondary" onclick="openModal('modal-academico')">Acceso Académico (VALLY-Scan)</button>
             </div>
         </div>
     </section>
 
+    <!-- RESPALDO -->
     <section id="respaldo" class="container">
         <div class="section-title">
             <h2>Respaldo Institucional</h2>
@@ -712,6 +807,7 @@
         </div>
     </section>
 
+    <!-- FOOTER -->
     <footer>
         <div class="container footer-content">
             <div>
@@ -722,31 +818,22 @@
             </div>
             <div class="footer-links">
                 <a href="mailto:lionnava@gmail.com">lionnava@gmail.com</a>
-                
+                <!-- Enlace directo al formulario académico desde el footer -->
+                <a onclick="openModal('modal-academico')">Acceso Investigadores</a>
             </div>
         </div>
     </footer>
 
-    <script>
-        (function () {
-            var toggle = document.getElementById("menuToggle");
-            var navLinks = document.getElementById("navLinks");
-            if (!toggle || !navLinks) return;
-
-            toggle.addEventListener("click", function () {
-                var isOpen = navLinks.classList.toggle("open");
-                toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-            });
-
-            var links = navLinks.querySelectorAll("a");
-            for (var i = 0; i < links.length; i++) {
-                links[i].addEventListener("click", function () {
-                    navLinks.classList.remove("open");
-                    toggle.setAttribute("aria-expanded", "false");
-                });
-            }
-        })();
-    </script>
-
-</body>
-</html>
+    <!-- ========================================== -->
+    <!-- MODAL 1: FORMULARIO B2B (Empresas/Laboratorios) -->
+    <!-- ========================================== -->
+    <div id="modal-b2b" class="modal-overlay" onclick="closeModal(event, 'modal-b2b')">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal(event, 'modal-b2b')">&times;</button>
+            <h3>Solicitud de Evaluación</h3>
+            <p class="subtitle">Cuéntenos sobre su caso. Le responderemos con una propuesta acotada en un máximo de 48 horas.</p>
+            
+            <form action="mailto:lionnava@gmail.com" method="post" enctype="text/plain">
+                <div class="form-group">
+                    <label for="b2b-nombre">Nombre y Apellido *</label>
+                   
