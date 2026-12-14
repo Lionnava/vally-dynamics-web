@@ -10,7 +10,8 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://vally-structural-intelligence.vercel.app/">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M6 6 L16 26 L26 6' stroke='url(%23g)' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='6' cy='6' r='3.5' fill='%2306b6d4'/%3E%3Ccircle cx='26' cy='6' r='3.5' fill='%2310b981'/%3E%3Ccircle cx='16' cy='26' r='3.5' fill='%2338bdf8'/%3E%3Ccircle cx='16' cy='12' r='2.5' fill='%23f8fafc'/%3E%3C/svg%3E">
+    <!-- Favicon: Usamos el logo en JPEG como ícono de pestaña -->
+    <link rel="icon" type="image/jpeg" href="logo-vally.jpeg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,7 +64,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 72px;
+            height: 80px; /* Ligeramente más alto para acomodar el logo */
         }
 
         .logo-wrap {
@@ -74,19 +75,30 @@
             color: var(--text-main);
         }
 
-        .logo-icon {
-            width: 36px;
-            height: 36px;
-            filter: drop-shadow(0 0 10px var(--cyan-glow));
+        /* Estilos para las imágenes del logo */
+        .logo-img {
+            height: 48px; /* Tamaño ideal para el header */
+            width: auto;
+            object-fit: contain;
             transition: transform 0.2s;
         }
 
-        .logo-wrap:hover .logo-icon { transform: scale(1.05); }
+        .logo-wrap:hover .logo-img {
+            transform: scale(1.05);
+        }
+
+        /* Lógica para cambiar el logo según el fondo (Opcional, pero útil) */
+        .logo-dark { display: block; } /* Logo para fondo oscuro */
+        .logo-light { display: none; }  /* Logo para fondo claro */
+
+        /* Si en el futuro añade un modo claro, esta regla hará el cambio automático */
+        body.light-mode .logo-dark { display: none; }
+        body.light-mode .logo-light { display: block; }
 
         .logo-text { display: flex; flex-direction: column; }
 
         .logo-title {
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             font-weight: 800;
             letter-spacing: -0.02em;
             line-height: 1.1;
@@ -571,7 +583,7 @@
             .nav-links {
                 display: none;
                 position: absolute;
-                top: 72px;
+                top: 80px; /* Ajustado al nuevo alto del nav */
                 left: 0;
                 right: 0;
                 background: rgba(7, 9, 14, 0.98);
@@ -592,18 +604,12 @@
     <nav>
         <div class="container nav-content">
             <a href="#" class="logo-wrap">
-                <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="navLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#06b6d4" />
-                            <stop offset="100%" stop-color="#10b981" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M6 7 L16 25 L26 7" stroke="url(#navLogoGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="6" cy="7" r="3" fill="#06b6d4"/>
-                    <circle cx="26" cy="7" r="3" fill="#10b981"/>
-                    <circle cx="16" cy="25" r="3" fill="#38bdf8"/>
-                </svg>
+                <!-- AQUÍ SE INTEGRAN LAS IMÁGENES DEL LOGO -->
+                <!-- Logo para fondo oscuro (el que se verá por defecto) -->
+                <img src="logo-vally-oscuro.jpeg" alt="VALLY Structural Intelligence" class="logo-img logo-dark">
+                <!-- Logo para fondo claro (oculto por defecto) -->
+                <img src="logo-vally.jpeg" alt="VALLY Structural Intelligence" class="logo-img logo-light">
+                
                 <div class="logo-text">
                     <div class="logo-title">VALLY</div>
                     <div class="logo-sub">Structural Intelligence</div>
@@ -619,7 +625,6 @@
                 <a href="#servicios">Servicios</a>
                 <a href="#modalidades">Modalidades</a>
                 <a href="#respaldo">Respaldo</a>
-                <!-- Nuevo botón para abrir el modal B2B -->
                 <button class="btn-nav" onclick="openModal('modal-b2b')">Solicitar Evaluación</button>
             </div>
         </div>
@@ -707,7 +712,6 @@
                     <li>Apoyo exploratorio para biotecnología, ambiente, acuicultura y salud.</li>
                     <li>Informes comparativos para enfocar ensayos posteriores.</li>
                 </ul>
-                <!-- Botón específico para Solicitar B2B -->
                 <button class="btn-primary" onclick="openModal('modal-b2b')" style="width: 100%; justify-content: center;">Solicitar Cribado Bio</button>
             </div>
 
@@ -724,7 +728,6 @@
                     <li>Análisis de condiciones del terreno y dinámica sísmica regional.</li>
                     <li>Reportes de apoyo para planificación y estudios técnicos.</li>
                 </ul>
-                 <!-- Botón específico para Solicitar B2B -->
                  <button class="btn-primary" onclick="openModal('modal-b2b')" style="width: 100%; justify-content: center; background: var(--amber);">Solicitar Análisis Estructural</button>
             </div>
         </div>
@@ -818,7 +821,6 @@
             </div>
             <div class="footer-links">
                 <a href="mailto:lionnava@gmail.com">lionnava@gmail.com</a>
-                <!-- Enlace directo al formulario académico desde el footer -->
                 <a onclick="openModal('modal-academico')">Acceso Investigadores</a>
             </div>
         </div>
@@ -833,7 +835,8 @@
             <h3>Solicitud de Evaluación</h3>
             <p class="subtitle">Cuéntenos sobre su caso. Le responderemos con una propuesta acotada en un máximo de 48 horas.</p>
             
-            <form action="mailto:lionnava@gmail.com" method="post" enctype="text/plain">
+            <!-- NOTA: AQUÍ DEBE PEGAR SU URL DE FORMSPREE -->
+            <form id="form-b2b" action="https://formspree.io/f/SU_URL_B2B_AQUI" method="POST">
                 <div class="form-group">
                     <label for="b2b-nombre">Nombre y Apellido *</label>
                     <input type="text" id="b2b-nombre" name="Nombre" class="form-control" required placeholder="Ej. Dr. Juan Pérez">
@@ -878,7 +881,8 @@
             <h3>Acceso Académico</h3>
             <p class="subtitle">Solicite una licencia gratuita de VALLY-Scan para su investigación. Apoyamos la ciencia abierta y la validación externa.</p>
             
-            <form action="mailto:lionnava@gmail.com" method="post" enctype="text/plain">
+            <!-- NOTA: AQUÍ DEBE PEGAR SU URL DE FORMSPREE -->
+            <form id="form-academico" action="https://formspree.io/f/SU_URL_ACADEMICO_AQUI" method="POST">
                 <div class="form-group">
                     <label for="aca-nombre">Nombre del Investigador *</label>
                     <input type="text" id="aca-nombre" name="Nombre_Investigador" class="form-control" required>
@@ -953,6 +957,62 @@
                 });
                 document.body.style.overflow = 'auto';
             }
+        });
+
+        // Lógica para manejar el envío de formularios con Formspree (AJAX)
+        function handleFormSubmit(formId, modalId) {
+            const form = document.getElementById(formId);
+            if (!form) return;
+            
+            form.addEventListener("submit", async function(event) {
+                event.preventDefault(); 
+                
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerText;
+                submitBtn.innerText = "Enviando...";
+                submitBtn.disabled = true;
+
+                const data = new FormData(form);
+
+                try {
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        // Mensaje de éxito dentro del mismo modal
+                        form.innerHTML = `<div style="text-align:center; padding: 2rem 0;">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">✅</div>
+                            <h3 style="color: var(--emerald);">¡Solicitud Recibida!</h3>
+                            <p style="color: var(--text-muted);">Gracias por contactar a VALLY. Le responderemos a la brevedad posible.</p>
+                        </div>`;
+                        
+                        setTimeout(() => {
+                            closeModal(null, modalId);
+                            // Recarga para limpiar el formulario después de cerrar
+                            setTimeout(() => window.location.reload(), 500); 
+                        }, 3500);
+                    } else {
+                        alert("Hubo un problema al enviar. Por favor, intente de nuevo o escríbanos directamente a lionnava@gmail.com");
+                        submitBtn.innerText = originalText;
+                        submitBtn.disabled = false;
+                    }
+                } catch (error) {
+                    alert("Error de conexión. Revise su internet e intente de nuevo.");
+                    submitBtn.innerText = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+
+        // Inicializar los formularios cuando cargue la página
+        document.addEventListener("DOMContentLoaded", function() {
+            handleFormSubmit("form-b2b", "modal-b2b");
+            handleFormSubmit("form-academico", "modal-academico");
         });
     </script>
 
